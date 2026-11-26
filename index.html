@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
 <style>
   :root {
     --bg-cream: #FBF8F3;
@@ -30,8 +29,7 @@
     --text-main: #2A2933;
     --text-muted: #5F5D6E;
     --border-soft: rgba(91, 75, 138, 0.14);
-    --shadow-card: 0 14px 36px -12px rgba(52, 78, 107, 0.12),
-                    0 4px 12px -4px rgba(91, 75, 138, 0.06);
+    --shadow-card: 0 14px 36px -12px rgba(52, 78, 107, 0.12), 0 4px 12px -4px rgba(91, 75, 138, 0.06);
     --shadow-soft: 0 6px 18px -6px rgba(52, 78, 107, 0.08);
   }
 
@@ -125,11 +123,7 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    transition:
-      transform 0.16s ease,
-      box-shadow 0.18s ease,
-      background-color 0.18s ease,
-      opacity 0.18s ease;
+    transition: transform 0.16s ease, box-shadow 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
     box-shadow: var(--shadow-soft);
   }
 
@@ -187,77 +181,49 @@
     box-shadow: 0 0 0 4px rgba(155, 137, 212, 0.18);
   }
 
+  /* Animação delicada do átomo de Bohr */
   @keyframes orbitSlow {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
   }
-
   @keyframes orbitReverse {
     from { transform: rotate(360deg); }
     to { transform: rotate(0deg); }
   }
-
   @keyframes pulseGentle {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.05); }
   }
-
   @keyframes fadeSlideUp {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
   }
-
   @keyframes popCountdown {
-    0% {
-      opacity: 0;
-      transform: scale(0.55);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.12);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
+    0% { opacity: 0; transform: scale(0.55); }
+    50% { opacity: 1; transform: scale(1.12); }
+    100% { opacity: 1; transform: scale(1); }
   }
-
   @keyframes confettiFloat {
-    0% {
-      transform: translateY(-10px) rotate(0deg);
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(140px) rotate(220deg);
-      opacity: 0;
-    }
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(140px) rotate(220deg); opacity: 0; }
   }
 
   .animate-fade-up {
     animation: fadeSlideUp 0.36s ease both;
   }
 
-  .orbit-1 {
+  .orbit-1 {\n    will-change: transform;
     transform-origin: 110px 110px;
-    animation: orbitSlow 16s linear infinite;
+    animation: orbitSlow 42s linear infinite;
   }
-
-  .orbit-2 {
+  .orbit-2 {\n    will-change: transform;
     transform-origin: 110px 110px;
-    animation: orbitReverse 22s linear infinite;
+    animation: orbitReverse 36s linear infinite;
   }
-
-  .orbit-3 {
+  .orbit-3 {\n    will-change: transform;
     transform-origin: 110px 110px;
     animation: orbitSlow 28s linear infinite;
   }
-
   .nucleus-pulse {
     transform-origin: 110px 110px;
     animation: pulseGentle 3.2s ease-in-out infinite;
@@ -282,10 +248,7 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    transition:
-      transform 0.15s ease,
-      border-color 0.15s ease,
-      background-color 0.15s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
   }
 
   .avatar-btn:hover {
@@ -341,18 +304,14 @@
     font-size: 0.98rem;
     font-weight: 600;
     color: var(--text-main);
-    transition:
-      transform 0.15s ease,
-      border-color 0.16s ease,
-      background-color 0.16s ease,
-      box-shadow 0.16s ease;
+    transition: transform 0.15s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
     box-shadow: var(--shadow-soft);
   }
 
   .option-card:hover:not(:disabled) {
     transform: translateY(-2px);
     border-color: var(--lavender-strong);
-    background: #FCFAFF;
+    background: #FCFaff;
   }
 
   .option-card:disabled {
@@ -435,2146 +394,1251 @@
   }
 </style>
 </head>
-
 <body>
-<div id="root"></div>
+  <div id="root"></div>
 
-<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
 
-<script type="text/babel">
-const { useState, useEffect, useMemo, useRef } = React;
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
 
-const ROUND_DURATION = 30;
-const BASE_POINTS = 1000;
-const MAX_SPEED_BONUS = 500;
+    const ROUND_DURATION = 30;
+    const BASE_POINTS = 1000;
+    const MAX_SPEED_BONUS = 500;
 
-const TEAM_MEMBERS = [
-  "Cecília",
-  "Letícia",
-  "Lívia",
-  "Luiza",
-  "Luiz Fernando",
-  "Yasmim"
-];
+    const TEAM_MEMBERS = [
+      "Cecília",
+      "Letícia",
+      "Lívia",
+      "Luiza",
+      "Luiz Fernando",
+      "Yasmim"
+    ];
 
-const QUESTIONS = [
-  {
-    id: 1,
-    statement:
-      "Qual problema do modelo de Rutherford foi fundamental para o desenvolvimento do modelo de Bohr?",
-    options: {
-      A: "A impossibilidade de identificar a carga positiva do núcleo.",
-      B: "A previsão de que os elétrons perderiam energia continuamente e colidiriam com o núcleo.",
-      C: "A ausência de uma explicação para a existência dos prótons.",
-      D: "A afirmação de que os elétrons ocupavam níveis de energia quantizados."
-    },
-    correct: "B",
-    explanation:
-      "Pela eletrodinâmica clássica, cargas em movimento acelerado (como elétrons em órbita) deveriam irradiar energia continuamente, caindo em espiral sobre o núcleo — o que contradizia a estabilidade da matéria."
-  },
-  {
-    id: 2,
-    statement:
-      "A incapacidade dos modelos anteriores de explicar os espectros de linhas estava relacionada ao fato de que eles não conseguiam justificar:",
-    options: {
-      A: "A emissão e absorção de luz em frequências específicas pelos átomos.",
-      B: "A existência de partículas com cargas elétricas opostas.",
-      C: "A concentração de massa na região central do átomo.",
-      D: "A atração eletrostática entre o núcleo e os elétrons."
-    },
-    correct: "A",
-    explanation:
-      "Os átomos emitem e absorvem apenas comprimentos de onda/frequências discretas (raias espectrais), evidenciando que a energia eletrônica é quantizada e não contínua."
-  },
-  {
-    id: 3,
-    statement:
-      "Uma das principais contribuições de Bohr foi estabelecer que:",
-    options: {
-      A: "Os elétrons podem ocupar qualquer órbita, desde que mantenham velocidade constante.",
-      B: "Os elétrons emitem energia continuamente enquanto permanecem ao redor do núcleo.",
-      C: "Os elétrons ocupam estados de energia definidos e não irradiam energia enquanto permanecem nesses estados.",
-      D: "Os elétrons possuem energia independente de sua posição no átomo."
-    },
-    correct: "C",
-    explanation:
-      "Nos estados estacionários (órbitas permitidas) de Bohr, o elétron tem energia bem definida e não perde energia por radiação enquanto permanece nesse nível."
-  },
-  {
-    id: 4,
-    statement:
-      "Um elétron inicialmente em um nível de menor energia recebe uma quantidade adequada de energia. Segundo Bohr, o que acontece?",
-    options: {
-      A: "Ele passa para um nível de maior energia, caracterizando um estado excitado.",
-      B: "Ele retorna imediatamente ao núcleo, liberando energia.",
-      C: "Ele permanece no mesmo nível, pois a energia absorvida não altera seu estado.",
-      D: "Ele perde energia na forma de um fóton para alcançar um nível superior."
-    },
-    correct: "A",
-    explanation:
-      "Ao absorver um fóton com energia exatamente igual à diferença entre dois níveis, o elétron salta para um nível mais externo e energético, formando um estado excitado."
-  },
-  {
-    id: 5,
-    statement:
-      "Quando ocorre a emissão de um fóton durante uma transição eletrônica, é correto afirmar que:",
-    options: {
-      A: "O elétron absorve energia para permanecer em um nível inferior.",
-      B: "A energia do fóton corresponde à diferença entre os níveis de energia envolvidos.",
-      C: "O fóton possui sempre a mesma frequência, independentemente do elemento.",
-      D: "O elétron libera toda a energia do átomo, independentemente do nível ocupado."
-    },
-    correct: "B",
-    explanation:
-      "Na transição de um nível superior (Ei) para um inferior (Ef), o fóton emitido carrega energia E_fóton = Ei - Ef = h·f."
-  },
-  {
-    id: 6,
-    statement:
-      "Dois elementos químicos diferentes são submetidos a condições semelhantes de excitação. Por que podem emitir luz de cores distintas?",
-    options: {
-      A: "Porque os elétrons de cada elemento apresentam cargas elétricas diferentes.",
-      B: "Porque a frequência da luz depende exclusivamente da temperatura de aquecimento.",
-      C: "Porque cada elemento apresenta diferenças características entre seus níveis de energia.",
-      D: "Porque os núcleos determinam diretamente a cor dos elétrons."
-    },
-    correct: "C",
-    explanation:
-      "Cada elemento possui sua própria estrutura de níveis de energia quantizados; portanto, as transições eletrônicas geram fótons de frequências e cores características."
-  },
-  {
-    id: 7,
-    statement:
-      "Durante um teste de chama, uma amostra apresenta uma coloração característica. Essa observação pode ser explicada:",
-    options: {
-      A: "Pela transformação dos elétrons em partículas de luz durante o aquecimento.",
-      B: "Pela absorção de energia pelos elétrons, seguida da emissão de fótons em transições para níveis inferiores.",
-      C: "Pela alteração do número de prótons dos átomos durante a combustão.",
-      D: "Pela emissão contínua de luz enquanto os elétrons permanecem em seus níveis de energia."
-    },
-    correct: "B",
-    explanation:
-      "O calor da chama excita elétrons para níveis mais altos; ao retornarem a níveis de menor energia, eles liberam fótons na região visível, produzindo a cor típica do elemento."
-  },
-  {
-    id: 8,
-    statement:
-      "A análise dos espectros de emissão de estrelas permite identificar elementos químicos porque:",
-    options: {
-      A: "Cada elemento apresenta um conjunto característico de frequências associadas às suas transições eletrônicas.",
-      B: "Todos os elementos emitem luz com o mesmo comprimento de onda, mas intensidades diferentes.",
-      C: "A cor predominante de uma estrela revela diretamente a quantidade de prótons de cada átomo.",
-      D: "Os espectros mostram apenas a temperatura da estrela, sem fornecer informações sobre sua composição."
-    },
-    correct: "A",
-    explanation:
-      "Assim como uma impressão digital, o padrão de linhas espectrais de emissão ou absorção identifica com precisão quais elementos estão presentes na atmosfera estelar."
-  }
-];
+    const QUESTIONS = [
+      {
+        id: 1,
+        statement: "Qual problema do modelo de Rutherford foi fundamental para o desenvolvimento do modelo de Bohr?",
+        options: {
+          A: "A impossibilidade de identificar a carga positiva do núcleo.",
+          B: "A previsão de que os elétrons perderiam energia continuamente e colidiriam com o núcleo.",
+          C: "A ausência de uma explicação para a existência dos prótons.",
+          D: "A afirmação de que os elétrons ocupavam níveis de energia quantizados."
+        },
+        correct: "B",
+        explanation: "Pela eletrodinâmica clássica, cargas em movimento acelerado (como elétrons em órbita) deveriam irradiar energia continuamente, caindo em espiral sobre o núcleo — o que contradizia a estabilidade da matéria."
+      },
+      {
+        id: 2,
+        statement: "A incapacidade dos modelos anteriores de explicar os espectros de linhas estava relacionada ao fato de que eles não conseguiam justificar:",
+        options: {
+          A: "A emissão e absorção de luz em frequências específicas pelos átomos.",
+          B: "A existência de partículas com cargas elétricas opostas.",
+          C: "A concentração de massa na região central do átomo.",
+          D: "A atração eletrostática entre o núcleo e os elétrons."
+        },
+        correct: "A",
+        explanation: "Os átomos emitem e absorvem apenas comprimentos de onda/frequências discretas (raias espectrais), evidenciando que a energia eletrônica é quantizada e não contínua."
+      },
+      {
+        id: 3,
+        statement: "Uma das principais contribuições de Bohr foi estabelecer que:",
+        options: {
+          A: "Os elétrons podem ocupar qualquer órbita, desde que mantenham velocidade constante.",
+          B: "Os elétrons emitem energia continuamente enquanto permanecem ao redor do núcleo.",
+          C: "Os elétrons ocupam estados de energia definidos e não irradiam energia enquanto permanecem nesses estados.",
+          D: "Os elétrons possuem energia independente de sua posição no átomo."
+        },
+        correct: "C",
+        explanation: "Nos estados estacionários (órbitas permitidas) de Bohr, o elétron tem energia bem definida e não perde energia por radiação enquanto permanece nesse nível."
+      },
+      {
+        id: 4,
+        statement: "Um elétron inicialmente em um nível de menor energia recebe uma quantidade adequada de energia. Segundo Bohr, o que acontece?",
+        options: {
+          A: "Ele passa para um nível de maior energia, caracterizando um estado excitado.",
+          B: "Ele retorna imediatamente ao núcleo, liberando energia.",
+          C: "Ele permanece no mesmo nível, pois a energia absorvida não altera seu estado.",
+          D: "Ele perde energia na forma de um fóton para alcançar um nível superior."
+        },
+        correct: "A",
+        explanation: "Ao absorver um fóton com energia exatamente igual à diferença entre dois níveis, o elétron salta para um nível mais externo e energético, formando um estado excitado."
+      },
+      {
+        id: 5,
+        statement: "Quando ocorre a emissão de um fóton durante uma transição eletrônica, é correto afirmar que:",
+        options: {
+          A: "O elétron absorve energia para permanecer em um nível inferior.",
+          B: "A energia do fóton corresponde à diferença entre os níveis de energia envolvidos.",
+          C: "O fóton possui sempre a mesma frequência, independentemente do elemento.",
+          D: "O elétron libera toda a energia do átomo, independentemente do nível ocupado."
+        },
+        correct: "B",
+        explanation: "Na transição de um nível superior (E_i) para um inferior (E_f), o fóton emitido carrega energia E_fóton = E_i - E_f = h·f."
+      },
+      {
+        id: 6,
+        statement: "Dois elementos químicos diferentes são submetidos a condições semelhantes de excitação. Por que podem emitir luz de cores distintas?",
+        options: {
+          A: "Porque os elétrons de cada elemento apresentam cargas elétricas diferentes.",
+          B: "Porque a frequência da luz depende exclusivamente da temperatura de aquecimento.",
+          C: "Porque cada elemento apresenta diferentes características entre seus níveis de energia.",
+          D: "Porque os núcleos determinam diretamente a cor dos elétrons."
+        },
+        correct: "C",
+        explanation: "Cada elemento possui sua própria estrutura de níveis de energia quantizados; portanto, as transições eletrônicas geram fótons de frequências e cores características."
+      },
+      {
+        id: 7,
+        statement: "Durante um teste de chama, uma amostra apresenta uma coloração característica. Essa observação pode ser explicada:",
+        options: {
+          A: "Pela transformação dos elétrons em partículas de luz durante o aquecimento.",
+          B: "Pela absorção de energia pelos elétrons, seguida da emissão de fótons em transições para níveis inferiores.",
+          C: "Pela alteração do número de prótons dos átomos durante a combustão.",
+          D: "Pela emissão contínua de luz enquanto os elétrons permanecem em seus níveis de energia."
+        },
+        correct: "B",
+        explanation: "O calor da chama excita elétrons para níveis mais altos; ao retornarem a níveis de menor energia, eles liberam fótons na região visível, produzindo a cor típica do elemento."
+      },
+      {
+        id: 8,
+        statement: "A análise dos espectros de emissão de estrelas permite identificar elementos químicos porque:",
+        options: {
+          A: "Cada elemento apresenta um conjunto característico de frequências associadas às suas transições eletrônicas.",
+          B: "Todos os elementos emitem luz com o mesmo comprimento de onda, mas intensidades diferentes.",
+          C: "A cor predominante de uma estrela revela diretamente a quantidade de prótons de cada átomo.",
+          D: "Os espectros mostram apenas a temperatura da estrela, sem fornecer informações sobre sua composição."
+        },
+        correct: "A",
+        explanation: "Assim como uma impressão digital, o padrão de linhas espectrais de emissão ou absorção identifica com precisão quais elementos estão presentes na atmosfera estelar."
+      }
+    ];
 
-const PLAYER_COLORS = [
-  { name: "Lavanda", hex: "#8B77C9", bg: "#EFEBFB" },
-  { name: "Verde-Sálvia", hex: "#5F967B", bg: "#E6F2EC" },
-  { name: "Azul Acinzentado", hex: "#6486AD", bg: "#E7EFF7" },
-  { name: "Amarelo Manteiga", hex: "#CFA638", bg: "#FDF4D7" },
-  { name: "Rosa Quartz", hex: "#C87D8B", bg: "#FCECEE" },
-  { name: "Hortelã Suave", hex: "#569A94", bg: "#E4F3F1" },
-  { name: "Ameixa Doce", hex: "#9A6FA8", bg: "#F3EBF6" },
-  { name: "Areia Quente", hex: "#B98A5A", bg: "#F9EFE4" }
-];
+    const PLAYER_COLORS = [
+      { name: "Lavanda", hex: "#8B77C9", bg: "#EFEBFB" },
+      { name: "Verde-Sálvia", hex: "#5F967B", bg: "#E6F2EC" },
+      { name: "Azul Acinzentado", hex: "#6486AD", bg: "#E7EFF7" },
+      { name: "Amarelo Manteiga", hex: "#CFA638", bg: "#FDF4D7" },
+      { name: "Rosa Quartz", hex: "#C87D8B", bg: "#FCECEE" },
+      { name: "Hortelã Suave", hex: "#569A94", bg: "#E4F3F1" },
+      { name: "Ameixa Doce", hex: "#9A6FA8", bg: "#F3EBF6" },
+      { name: "Areia Quente", hex: "#B98A5A", bg: "#F9EFE4" }
+    ];
 
-const AVATARS = [
-  { id: "sheldon", name: "Sheldon", hair: "#7A5230", shirt: "#6486AD", glasses: false, prop: "flash" },
-  { id: "leonard", name: "Leonard", hair: "#4A3525", shirt: "#C87D8B", glasses: true, prop: "atom" },
-  { id: "penny", name: "Penny", hair: "#E5B85C", shirt: "#5F967B", glasses: false, prop: "star" },
-  { id: "howard", name: "Howard", hair: "#2B2420", shirt: "#8B77C9", glasses: false, prop: "rocket" },
-  { id: "raj", name: "Raj", hair: "#231E20", shirt: "#CFA638", glasses: false, prop: "telescope" },
-  { id: "bernadette", name: "Bernadette", hair: "#E8C168", shirt: "#F497A6", glasses: false, prop: "flask" },
-  { id: "amy", name: "Amy", hair: "#6E4730", shirt: "#9A6FA8", glasses: true, prop: "book" },
-  { id: "bohr", name: "Niels Bohr", hair: "#8E8A99", shirt: "#6486AD", glasses: true, prop: "orbit" },
-  { id: "curie", name: "Marie Curie", hair: "#5C4B43", shirt: "#5F967B", glasses: false, prop: "glow" },
-  { id: "rutherford", name: "Rutherford", hair: "#A69B8D", shirt: "#B98A5A", glasses: false, prop: "nucleus" },
-  { id: "planck", name: "Max Planck", hair: "#7A7482", shirt: "#8B77C9", glasses: true, prop: "quantum" },
-  { id: "einstein", name: "Einstein", hair: "#9C97A6", shirt: "#6486AD", glasses: false, prop: "photon" },
-  { id: "nucleus-happy", name: "Núcleo Feliz", hair: "none", shirt: "#CFA638", glasses: false, prop: "nucleus", creature: "nucleus" },
-  { id: "electron-zoe", name: "Elétron (-)", hair: "none", shirt: "#6486AD", glasses: false, prop: "minus", creature: "electron" },
-  { id: "proton-leo", name: "Próton (+)", hair: "none", shirt: "#C87D8B", glasses: false, prop: "plus", creature: "proton" },
-  { id: "neutron-pip", name: "Nêutron", hair: "none", shirt: "#5F967B", glasses: false, prop: "zero", creature: "neutron" },
-  { id: "photon-sol", name: "Fóton Luz", hair: "none", shirt: "#E2B63B", glasses: false, prop: "wave", creature: "photon" },
-  { id: "cat-quantum", name: "Gato Quântico", hair: "none", shirt: "#8B77C9", glasses: false, prop: "orbit", creature: "cat" },
-  { id: "scholar-1", name: "Cientista Clara", hair: "#3D2B1F", shirt: "#5F967B", glasses: true, prop: "flask" },
-  { id: "scholar-2", name: "Físico Theo", hair: "#C98A4B", shirt: "#6486AD", glasses: false, prop: "atom" },
-  { id: "scholar-3", name: "Química Maya", hair: "#2A2426", shirt: "#9A6FA8", glasses: false, prop: "prism" },
-  { id: "scholar-4", name: "Astro Gael", hair: "#5C4033", shirt: "#CFA638", glasses: true, prop: "star" },
-  { id: "erlenmeyer", name: "Erlenmeyer", hair: "none", shirt: "#5F967B", glasses: false, prop: "bubble", creature: "flask" },
-  { id: "prism-bot", name: "Prisma Óptico", hair: "none", shirt: "#8B77C9", glasses: false, prop: "star", creature: "prism" },
-  { id: "star-spectrum", name: "Espectro Estelar", hair: "none", shirt: "#6486AD", glasses: false, prop: "wave", creature: "star" },
-  { id: "microscope-buddy", name: "Microscópio", hair: "none", shirt: "#B98A5A", glasses: false, prop: "atom", creature: "scope" },
-  { id: "orbit-ring", name: "Órbita n=2", hair: "none", shirt: "#569A94", glasses: false, prop: "orbit", creature: "ring" }
-];
+    // Avatares: The Big Bang Theory, professores do CEFET e físicos
+    const AVATARS = [
+      // The Big Bang Theory
+      { id: "sheldon", name: "Sheldon", hair: "#7A5230", shirt: "#6486AD", glasses: false, prop: "flash" },
+      { id: "leonard", name: "Leonard", hair: "#4A3525", shirt: "#C87D8B", glasses: true, prop: "atom" },
+      { id: "penny", name: "Penny", hair: "#E5B85C", shirt: "#5F967B", glasses: false, prop: "star" },
+      { id: "howard", name: "Howard", hair: "#2B2420", shirt: "#8B77C9", glasses: false, prop: "rocket" },
+      { id: "raj", name: "Raj", hair: "#231E20", shirt: "#CFA638", glasses: false, prop: "telescope" },
+      { id: "bernadette", name: "Bernadette", hair: "#E8C168", shirt: "#F497A6", glasses: false, prop: "flask" },
+      { id: "amy", name: "Amy", hair: "#6E4730", shirt: "#9A6FA8", glasses: true, prop: "book" },
 
-function BohrAtomIllustration({ size = 180 }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 220 220"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Ilustração minimalista do modelo atômico de Bohr"
-    >
-      <circle
-        cx="110"
-        cy="110"
-        r="96"
-        fill="#F5F1EA"
-        stroke="#E8E2F7"
-        strokeWidth="2"
-      />
+      // Professores do CEFET
+      { id: "pedro", name: "Pedro", hair: "#4A3525", shirt: "#6486AD", glasses: false, prop: "atom" },
+      { id: "ulisses", name: "Ulisses", hair: "#3D2B1F", shirt: "#5F967B", glasses: false, prop: "flask" },
+      { id: "elton", name: "Elton", hair: "#2B2420", shirt: "#8B77C9", glasses: false, prop: "orbit" },
+      { id: "marielle", name: "Marielle", hair: "#5C4033", shirt: "#C87D8B", glasses: false, prop: "star" },
 
-      <g className="orbit-3">
-        <ellipse
-          cx="110"
-          cy="110"
-          rx="84"
-          ry="34"
-          transform="rotate(-25 110 110)"
-          stroke="#9B89D4"
-          strokeWidth="2"
-          strokeDasharray="5 5"
-          opacity="0.7"
-        />
-        <circle
-          cx="192"
-          cy="75"
-          r="7"
-          fill="#8B77C9"
-          stroke="#FFFFFF"
-          strokeWidth="2"
-        />
-      </g>
+      // Físicos
+      { id: "newton", name: "Isaac Newton", hair: "#8E8A99", shirt: "#B98A5A", glasses: false, prop: "orbit" },
+      { id: "einstein", name: "Albert Einstein", hair: "#9C97A6", shirt: "#6486AD", glasses: false, prop: "photon" },
+      { id: "curie", name: "Marie Curie", hair: "#5C4B43", shirt: "#5F967B", glasses: false, prop: "glow" }
+    ];
 
-      <g className="orbit-2">
-        <ellipse
-          cx="110"
-          cy="110"
-          rx="84"
-          ry="34"
-          transform="rotate(38 110 110)"
-          stroke="#6E8EB2"
-          strokeWidth="2.2"
-          opacity="0.75"
-        />
-        <circle
-          cx="38"
-          cy="60"
-          r="7"
-          fill="#6486AD"
-          stroke="#FFFFFF"
-          strokeWidth="2"
-        />
-      </g>
+    function BohrAtomIllustration({ size = 180 }) {
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 220 220"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Ilustração minimalista do modelo atômico de Bohr"
+        >
+          <circle cx="110" cy="110" r="96" fill="#F5F1EA" stroke="#E8E2F7" strokeWidth="2" />
+          <g className="orbit-3">
+            <ellipse cx="110" cy="110" rx="84" ry="34" transform="rotate(-25 110 110)" stroke="#9B89D4" strokeWidth="2" strokeDasharray="5 5" opacity="0.7" />
+            <circle cx="192" cy="75" r="7" fill="#8B77C9" stroke="#FFFFFF" strokeWidth="2" />
+          </g>
+          <g className="orbit-2">
+            <ellipse cx="110" cy="110" rx="84" ry="34" transform="rotate(38 110 110)" stroke="#6E8EB2" strokeWidth="2.2" opacity="0.75" />
+            <circle cx="38" cy="60" r="7" fill="#6486AD" stroke="#FFFFFF" strokeWidth="2" />
+          </g>
+          <g className="orbit-1">
+            <ellipse cx="110" cy="110" rx="84" ry="34" transform="rotate(95 110 110)" stroke="#6FA388" strokeWidth="2.2" opacity="0.8" />
+            <circle cx="118" cy="26" r="7" fill="#5F967B" stroke="#FFFFFF" strokeWidth="2" />
+          </g>
+          <g className="nucleus-pulse">
+            <circle cx="110" cy="110" r="24" fill="#FCF2CE" stroke="#D9B44A" strokeWidth="2" />
+            <circle cx="103" cy="104" r="7.5" fill="#C87D8B" />
+            <circle cx="118" cy="105" r="7.5" fill="#5F967B" />
+            <circle cx="106" cy="117" r="7.5" fill="#5F967B" />
+            <circle cx="118" cy="116" r="7.5" fill="#C87D8B" />
+          </g>
+        </svg>
+      );
+    }
 
-      <g className="orbit-1">
-        <ellipse
-          cx="110"
-          cy="110"
-          rx="84"
-          ry="34"
-          transform="rotate(95 110 110)"
-          stroke="#6FA388"
-          strokeWidth="2.2"
-          opacity="0.8"
-        />
-        <circle
-          cx="118"
-          cy="26"
-          r="7"
-          fill="#5F967B"
-          stroke="#FFFFFF"
-          strokeWidth="2"
-        />
-      </g>
+    function CharacterAvatar({ avatarId, colorHex = "#8B77C9", size = 56 }) {
+      const av = AVATARS.find((a) => a.id === avatarId) || AVATARS[0];
 
-      <g className="nucleus-pulse">
-        <circle
-          cx="110"
-          cy="110"
-          r="24"
-          fill="#FCF2CE"
-          stroke="#D9B44A"
-          strokeWidth="2"
-        />
-        <circle cx="103" cy="104" r="7.5" fill="#C87D8B" />
-        <circle cx="118" cy="105" r="7.5" fill="#5F967B" />
-        <circle cx="106" cy="117" r="7.5" fill="#5F967B" />
-        <circle cx="118" cy="116" r="7.5" fill="#C87D8B" />
-      </g>
-    </svg>
-  );
-}
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 80 80"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{ borderRadius: "18px", background: "#FFFDF9", flexShrink: 0 }}
+        >
+          <rect x="2" y="2" width="76" height="76" rx="18" fill={colorHex} fillOpacity="0.16" stroke={colorHex} strokeWidth="2" />
 
-function CharacterAvatar({
-  avatarId,
-  colorHex = "#8B77C9",
-  size = 56
-}) {
-  const av =
-    AVATARS.find((a) => a.id === avatarId) || AVATARS[0];
-
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 80 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      style={{
-        borderRadius: "18px",
-        background: "#FFFDF9",
-        flexShrink: 0
-      }}
-    >
-      <rect
-        x="2"
-        y="2"
-        width="76"
-        height="76"
-        rx="18"
-        fill={colorHex}
-        fillOpacity="0.16"
-        stroke={colorHex}
-        strokeWidth="2"
-      />
-
-      {av.creature === "nucleus" && (
-        <g>
-          <circle
-            cx="40"
-            cy="42"
-            r="21"
-            fill="#FCF2CE"
-            stroke="#D9B44A"
-            strokeWidth="2.5"
-          />
-          <circle cx="32" cy="34" r="6" fill="#C87D8B" />
-          <circle cx="48" cy="34" r="6" fill="#5F967B" />
-          <circle cx="34" cy="40" r="3" fill="#2A2933" />
-          <circle cx="46" cy="40" r="3" fill="#2A2933" />
-          <path
-            d="M35 47 Q40 52 45 47"
-            stroke="#2A2933"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            fill="none"
-          />
-        </g>
-      )}
-
-      {av.creature === "electron" && (
-        <g>
-          <ellipse
-            cx="40"
-            cy="40"
-            rx="26"
-            ry="12"
-            transform="rotate(-20 40 40)"
-            stroke={colorHex}
-            strokeWidth="1.8"
-            strokeDasharray="3 3"
-          />
-          <circle
-            cx="40"
-            cy="42"
-            r="17"
-            fill="#E7EFF7"
-            stroke="#6486AD"
-            strokeWidth="2.2"
-          />
-          <circle cx="35" cy="40" r="2.6" fill="#2A2933" />
-          <circle cx="45" cy="40" r="2.6" fill="#2A2933" />
-          <path
-            d="M36 46 Q40 50 44 46"
-            stroke="#2A2933"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <circle cx="59" cy="28" r="7" fill="#6486AD" />
-          <path
-            d="M56 28 H62"
-            stroke="#FFF"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
-
-      {av.creature === "proton" && (
-        <g>
-          <circle
-            cx="40"
-            cy="42"
-            r="19"
-            fill="#FCECEE"
-            stroke="#C87D8B"
-            strokeWidth="2.2"
-          />
-          <circle cx="35" cy="40" r="2.6" fill="#2A2933" />
-          <circle cx="45" cy="40" r="2.6" fill="#2A2933" />
-          <path
-            d="M36 46 Q40 50 44 46"
-            stroke="#2A2933"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <circle cx="58" cy="23" r="8" fill="#C87D8B" />
-          <path
-            d="M55 23 H61 M58 20 V26"
-            stroke="#FFF"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
-
-      {av.creature === "neutron" && (
-        <g>
-          <circle
-            cx="40"
-            cy="42"
-            r="19"
-            fill="#E6F2EC"
-            stroke="#5F967B"
-            strokeWidth="2.2"
-          />
-          <circle cx="35" cy="40" r="2.6" fill="#2A2933" />
-          <circle cx="45" cy="40" r="2.6" fill="#2A2933" />
-          <path
-            d="M36 46 Q40 50 44 46"
-            stroke="#2A2933"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <circle cx="58" cy="23" r="7.5" fill="#5F967B" />
-          <circle cx="58" cy="23" r="2.2" fill="#FFF" />
-        </g>
-      )}
-
-      {av.creature === "photon" && (
-        <g>
-          <path
-            d="M18 42 Q29 22 40 42 T62 42"
-            stroke="#CFA638"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <circle
-            cx="40"
-            cy="42"
-            r="14"
-            fill="#FCF2CE"
-            stroke="#CFA638"
-            strokeWidth="2"
-          />
-          <circle cx="36" cy="40" r="2.4" fill="#2A2933" />
-          <circle cx="44" cy="40" r="2.4" fill="#2A2933" />
-          <path
-            d="M37 45 Q40 49 43 45"
-            stroke="#2A2933"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
-
-      {av.creature === "cat" && (
-        <g>
-          <path
-            d="M24 34 L22 18 L34 27 Z"
-            fill="#EFEBFB"
-            stroke="#8B77C9"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M56 34 L58 18 L46 27 Z"
-            fill="#EFEBFB"
-            stroke="#8B77C9"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <ellipse
-            cx="40"
-            cy="44"
-            rx="20"
-            ry="17"
-            fill="#EFEBFB"
-            stroke="#8B77C9"
-            strokeWidth="2"
-          />
-          <circle cx="34" cy="42" r="2.5" fill="#2A2933" />
-          <circle cx="46" cy="42" r="2.5" fill="#2A2933" />
-          <path
-            d="M37 47 Q40 50 43 47"
-            stroke="#2A2933"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
-
-      {av.creature === "flask" && (
-        <g>
-          <path
-            d="M34 20 H46 V31 L58 55 C59.5 58 57.5 61 54 61 H26 C22.5 61 20.5 58 22 55 L34 31 Z"
-            fill="#E6F2EC"
-            stroke="#5F967B"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M27 48 H53 L55.5 56 C56.2 57.5 55.2 59 53.5 59 H26.5 C24.8 59 23.8 57.5 24.5 56 Z"
-            fill="#6FA388"
-            opacity="0.45"
-          />
-          <circle cx="35" cy="47" r="2.3" fill="#2A2933" />
-          <circle cx="45" cy="47" r="2.3" fill="#2A2933" />
-          <path
-            d="M37 52 Q40 55 43 52"
-            stroke="#2A2933"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
-
-      {av.creature === "prism" && (
-        <g>
-          <polygon
-            points="40,18 61,56 19,56"
-            fill="#EFEBFB"
-            stroke="#8B77C9"
-            strokeWidth="2.4"
-            strokeLinejoin="round"
-          />
-          <circle cx="36" cy="44" r="2.3" fill="#2A2933" />
-          <circle cx="44" cy="44" r="2.3" fill="#2A2933" />
-          <path
-            d="M37 49 Q40 52 43 49"
-            stroke="#2A2933"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
-
-      {av.creature === "star" && (
-        <g>
-          <polygon
-            points="40,16 46,31 62,33 50,44 53,60 40,52 27,60 30,44 18,33 34,31"
-            fill="#FCF2CE"
-            stroke="#CFA638"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          <circle cx="36" cy="39" r="2.3" fill="#2A2933" />
-          <circle cx="44" cy="39" r="2.3" fill="#2A2933" />
-          <path
-            d="M37 44 Q40 47 43 44"
-            stroke="#2A2933"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
-
-      {av.creature === "scope" && (
-        <g>
-          <rect
-            x="20"
-            y="56"
-            width="40"
-            height="6"
-            rx="3"
-            fill="#6486AD"
-          />
-          <path
-            d="M28 56 C28 45 36 42 44 42"
-            stroke="#6486AD"
-            strokeWidth="3"
-            fill="none"
-          />
-          <rect
-            x="38"
-            y="20"
-            width="9"
-            height="24"
-            rx="4"
-            transform="rotate(24 38 20)"
-            fill="#8B77C9"
-            stroke="#5B4B8A"
-            strokeWidth="1.8"
-          />
-        </g>
-      )}
-
-      {av.creature === "ring" && (
-        <g>
-          <circle
-            cx="40"
-            cy="40"
-            r="20"
-            stroke="#569A94"
-            strokeWidth="2.4"
-            strokeDasharray="4 3"
-          />
-          <circle
-            cx="40"
-            cy="40"
-            r="11"
-            stroke="#6486AD"
-            strokeWidth="2.2"
-          />
-          <circle cx="40" cy="40" r="5" fill="#CFA638" />
-        </g>
-      )}
-
-      {!av.creature && (
-        <g>
-          <path
-            d="M20 68 C21 55 30 50 40 50 C50 50 59 55 60 68 Z"
-            fill={av.shirt}
-          />
-
-          <circle
-            cx="40"
-            cy="36"
-            r="15"
-            fill="#F8D8C4"
-            stroke="#2A2933"
-            strokeWidth="1.6"
-          />
-
-          {av.id === "sheldon" && (
-            <path
-              d="M25 33 C25 20 55 20 55 33 C52 26 28 26 25 33 Z"
-              fill={av.hair}
-            />
-          )}
-
-          {av.id === "leonard" && (
-            <path
-              d="M24 35 C24 19 56 19 56 35 C53 26 27 26 24 35 Z"
-              fill={av.hair}
-            />
-          )}
-
-          {av.id === "penny" && (
+          {av.creature === "nucleus" && (
             <g>
-              <path
-                d="M23 36 C21 20 59 20 57 36 L59 52 L21 52 Z"
-                fill={av.hair}
-              />
-              <circle
-                cx="40"
-                cy="36"
-                r="15"
-                fill="#F8D8C4"
-                stroke="#2A2933"
-                strokeWidth="1.6"
-              />
-              <path
-                d="M25 32 C29 25 51 25 55 32"
-                stroke={av.hair}
-                strokeWidth="5"
-                strokeLinecap="round"
-              />
+              <circle cx="40" cy="42" r="21" fill="#FCF2CE" stroke="#D9B44A" strokeWidth="2.5" />
+              <circle cx="32" cy="34" r="6" fill="#C87D8B" />
+              <circle cx="48" cy="34" r="6" fill="#5F967B" />
+              <circle cx="34" cy="40" r="3" fill="#2A2933" />
+              <circle cx="46" cy="40" r="3" fill="#2A2933" />
+              <path d="M35 47 Q40 52 45 47" stroke="#2A2933" strokeWidth="2.4" strokeLinecap="round" fill="none" />
             </g>
           )}
 
-          {av.id === "howard" && (
-            <path
-              d="M24 33 C25 18 55 18 56 33 C51 27 29 27 24 33 Z"
-              fill={av.hair}
-            />
-          )}
-
-          {av.id === "raj" && (
-            <path
-              d="M24 36 C24 19 56 19 56 36 C52 27 28 27 24 36 Z"
-              fill={av.hair}
-            />
-          )}
-
-          {av.id === "bernadette" && (
+          {av.creature === "electron" && (
             <g>
-              <path
-                d="M24 35 C24 20 56 20 56 35 L55 46 L25 46 Z"
-                fill={av.hair}
-              />
-              <circle
-                cx="40"
-                cy="36"
-                r="14.5"
-                fill="#F8D8C4"
-                stroke="#2A2933"
-                strokeWidth="1.6"
-              />
-              <path
-                d="M26 32 C31 26 49 26 54 32"
-                stroke={av.hair}
-                strokeWidth="4.5"
-                strokeLinecap="round"
-              />
+              <ellipse cx="40" cy="40" rx="26" ry="12" transform="rotate(-20 40 40)" stroke={colorHex} strokeWidth="1.8" strokeDasharray="3 3" />
+              <circle cx="40" cy="42" r="17" fill="#E7EFF7" stroke="#6486AD" strokeWidth="2.2" />
+              <circle cx="35" cy="40" r="2.6" fill="#2A2933" />
+              <circle cx="45" cy="40" r="2.6" fill="#2A2933" />
+              <path d="M36 46 Q40 50 44 46" stroke="#2A2933" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="59" cy="28" r="7" fill="#6486AD" />
+              <path d="M56 28 H62" stroke="#FFF" strokeWidth="2" strokeLinecap="round" />
             </g>
           )}
 
-          {av.id === "amy" && (
+          {av.creature === "proton" && (
             <g>
-              <path
-                d="M24 35 C23 20 57 20 56 35 L57 50 L23 50 Z"
-                fill={av.hair}
-              />
-              <circle
-                cx="40"
-                cy="36"
-                r="14.5"
-                fill="#F8D8C4"
-                stroke="#2A2933"
-                strokeWidth="1.6"
-              />
-              <path
-                d="M26 31 H54"
-                stroke={av.hair}
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
+              <circle cx="40" cy="42" r="19" fill="#FCECEE" stroke="#C87D8B" strokeWidth="2.2" />
+              <circle cx="35" cy="40" r="2.6" fill="#2A2933" />
+              <circle cx="45" cy="40" r="2.6" fill="#2A2933" />
+              <path d="M36 46 Q40 50 44 46" stroke="#2A2933" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="58" cy="23" r="8" fill="#C87D8B" />
+              <path d="M55 23 H61 M58 20 V26" stroke="#FFF" strokeWidth="2" strokeLinecap="round" />
             </g>
           )}
 
-          {av.id === "einstein" && (
+          {av.creature === "neutron" && (
             <g>
-              <path
-                d="M20 34 C16 24 24 16 32 20 C37 15 43 15 48 20 C56 16 64 24 60 34"
-                stroke={av.hair}
-                strokeWidth="4.5"
-                strokeLinecap="round"
-                fill="none"
-              />
-              <path
-                d="M35 44 H45"
-                stroke="#FFFFFF"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              />
+              <circle cx="40" cy="42" r="19" fill="#E6F2EC" stroke="#5F967B" strokeWidth="2.2" />
+              <circle cx="35" cy="40" r="2.6" fill="#2A2933" />
+              <circle cx="45" cy="40" r="2.6" fill="#2A2933" />
+              <path d="M36 46 Q40 50 44 46" stroke="#2A2933" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="58" cy="23" r="7.5" fill="#5F967B" />
+              <circle cx="58" cy="23" r="2.2" fill="#FFF" />
             </g>
           )}
 
-          {![
-            "sheldon",
-            "leonard",
-            "penny",
-            "howard",
-            "raj",
-            "bernadette",
-            "amy",
-            "einstein"
-          ].includes(av.id) && (
-            <path
-              d="M25 34 C25 20 55 20 55 34 C50 26 30 26 25 34 Z"
-              fill={av.hair}
-            />
-          )}
-
-          <circle cx="35" cy="36" r="2.2" fill="#2A2933" />
-          <circle cx="45" cy="36" r="2.2" fill="#2A2933" />
-
-          {av.glasses && (
-            <g
-              stroke="#2A2933"
-              strokeWidth="1.6"
-              fill="rgba(255,255,255,0.25)"
-            >
-              <circle cx="35" cy="36" r="5.2" />
-              <circle cx="45" cy="36" r="5.2" />
-              <line x1="40.2" y1="36" x2="39.8" y2="36" />
+          {av.creature === "photon" && (
+            <g>
+              <path d="M18 42 Q29 22 40 42 T62 42" stroke="#CFA638" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+              <circle cx="40" cy="42" r="14" fill="#FCF2CE" stroke="#CFA638" strokeWidth="2" />
+              <circle cx="36" cy="40" r="2.4" fill="#2A2933" />
+              <circle cx="44" cy="40" r="2.4" fill="#2A2933" />
+              <path d="M37 45 Q40 49 43 45" stroke="#2A2933" strokeWidth="2" strokeLinecap="round" />
             </g>
           )}
 
-          <path
-            d="M36 42 Q40 45.5 44 42"
-            stroke="#2A2933"
-            strokeWidth="2"
-            strokeLinecap="round"
-            fill="none"
-          />
-        </g>
-      )}
-    </svg>
-  );
-}
+          {av.creature === "cat" && (
+            <g>
+              <path d="M24 34 L22 18 L34 27 Z" fill="#EFEBFB" stroke="#8B77C9" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M56 34 L58 18 L46 27 Z" fill="#EFEBFB" stroke="#8B77C9" strokeWidth="2" strokeLinejoin="round" />
+              <ellipse cx="40" cy="44" rx="20" ry="17" fill="#EFEBFB" stroke="#8B77C9" strokeWidth="2" />
+              <circle cx="34" cy="42" r="2.5" fill="#2A2933" />
+              <circle cx="46" cy="42" r="2.5" fill="#2A2933" />
+              <path d="M37 47 Q40 50 43 47" stroke="#2A2933" strokeWidth="2" strokeLinecap="round" />
+            </g>
+          )}
 
-function computePoints(isCorrect, secondsLeft) {
-  if (!isCorrect) return 0;
+          {av.creature === "flask" && (
+            <g>
+              <path d="M34 20 H46 V31 L58 55 C59.5 58 57.5 61 54 61 H26 C22.5 61 20.5 58 22 55 L34 31 Z" fill="#E6F2EC" stroke="#5F967B" strokeWidth="2.2" strokeLinejoin="round" />
+              <path d="M27 48 H53 L55.5 56 C56.2 57.5 55.2 59 53.5 59 H26.5 C24.8 59 23.8 57.5 24.5 56 Z" fill="#6FA388" opacity="0.45" />
+              <circle cx="35" cy="47" r="2.3" fill="#2A2933" />
+              <circle cx="45" cy="47" r="2.3" fill="#2A2933" />
+              <path d="M37 52 Q40 55 43 52" stroke="#2A2933" strokeWidth="2" strokeLinecap="round" />
+            </g>
+          )}
 
-  const clamped = Math.max(
-    0,
-    Math.min(
-      ROUND_DURATION,
-      Number(secondsLeft) || 0
-    )
-  );
+          {av.creature === "prism" && (
+            <g>
+              <polygon points="40,18 61,56 19,56" fill="#EFEBFB" stroke="#8B77C9" strokeWidth="2.4" strokeLinejoin="round" />
+              <circle cx="36" cy="44" r="2.3" fill="#2A2933" />
+              <circle cx="44" cy="44" r="2.3" fill="#2A2933" />
+              <path d="M37 49 Q40 52 43 49" stroke="#2A2933" strokeWidth="2" strokeLinecap="round" />
+            </g>
+          )}
 
-  const bonus = Math.round(
-    (clamped / ROUND_DURATION) * MAX_SPEED_BONUS
-  );
+          {av.creature === "star" && (
+            <g>
+              <polygon points="40,16 46,31 62,33 50,44 53,60 40,52 27,60 30,44 18,33 34,31" fill="#FCF2CE" stroke="#CFA638" strokeWidth="2.2" strokeLinejoin="round" />
+              <circle cx="36" cy="39" r="2.3" fill="#2A2933" />
+              <circle cx="44" cy="39" r="2.3" fill="#2A2933" />
+              <path d="M37 44 Q40 47 43 44" stroke="#2A2933" strokeWidth="2" strokeLinecap="round" />
+            </g>
+          )}
 
-  return BASE_POINTS + bonus;
-}
+          {av.creature === "scope" && (
+            <g>
+              <rect x="20" y="56" width="40" height="6" rx="3" fill="#6486AD" />
+              <path d="M28 56 C28 45 36 42 44 42" stroke="#6486AD" strokeWidth="3" fill="none" />
+              <rect x="38" y="20" width="9" height="24" rx="4" transform="rotate(24 38 20)" fill="#8B77C9" stroke="#5B4B8A" strokeWidth="1.8" />
+            </g>
+          )}
 
-function App() {
-  const [screen, setScreen] = useState("cover");
-  const [playerName, setPlayerName] = useState("");
-  const [selectedAvatar, setSelectedAvatar] = useState(
-    AVATARS[0].id
-  );
-  const [selectedColor, setSelectedColor] = useState(
-    PLAYER_COLORS[0]
-  );
-  const [avatarFilter, setAvatarFilter] = useState("all");
+          {av.creature === "ring" && (
+            <g>
+              <circle cx="40" cy="40" r="20" stroke="#569A94" strokeWidth="2.4" strokeDasharray="4 3" />
+              <circle cx="40" cy="40" r="11" stroke="#6486AD" strokeWidth="2.2" />
+              <circle cx="40" cy="40" r="5" fill="#CFA638" />
+            </g>
+          )}
 
-  const [countdownValue, setCountdownValue] = useState(3);
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [secondsLeft, setSecondsLeft] =
-    useState(ROUND_DURATION);
+          {!av.creature && (
+            <g>
+              <path d="M20 68 C21 55 30 50 40 50 C50 50 59 55 60 68 Z" fill={av.shirt} />
+              <circle cx="40" cy="36" r="15" fill="#F8D8C4" stroke="#2A2933" strokeWidth="1.6" />
+              {av.id === "sheldon" && (
+                <path d="M25 33 C25 20 55 20 55 33 C52 26 28 26 25 33 Z" fill={av.hair} />
+              )}
+              {av.id === "leonard" && (
+                <path d="M24 35 C24 19 56 19 56 35 C53 26 27 26 24 35 Z" fill={av.hair} />
+              )}
+              {av.id === "penny" && (
+                <g>
+                  <path d="M23 36 C21 20 59 20 57 36 L59 52 L21 52 Z" fill={av.hair} />
+                  <circle cx="40" cy="36" r="15" fill="#F8D8C4" stroke="#2A2933" strokeWidth="1.6" />
+                  <path d="M25 32 C29 25 51 25 55 32" stroke={av.hair} strokeWidth="5" strokeLinecap="round" />
+                </g>
+              )}
+              {av.id === "howard" && (
+                <path d="M24 33 C25 18 55 18 56 33 C51 27 29 27 24 33 Z" fill={av.hair} />
+              )}
+              {av.id === "raj" && (
+                <path d="M24 36 C24 19 56 19 56 36 C52 27 28 27 24 36 Z" fill={av.hair} />
+              )}
+              {av.id === "bernadette" && (
+                <g>
+                  <path d="M24 35 C24 20 56 20 56 35 L55 46 L25 46 Z" fill={av.hair} />
+                  <circle cx="40" cy="36" r="14.5" fill="#F8D8C4" stroke="#2A2933" strokeWidth="1.6" />
+                  <path d="M26 32 C31 26 49 26 54 32" stroke={av.hair} strokeWidth="4.5" strokeLinecap="round" />
+                </g>
+              )}
+              {av.id === "amy" && (
+                <g>
+                  <path d="M24 35 C23 20 57 20 56 35 L57 50 L23 50 Z" fill={av.hair} />
+                  <circle cx="40" cy="36" r="14.5" fill="#F8D8C4" stroke="#2A2933" strokeWidth="1.6" />
+                  <path d="M26 31 H54" stroke={av.hair} strokeWidth="4" strokeLinecap="round" />
+                </g>
+              )}
+              {av.id === "einstein" && (
+                <g>
+                  <path d="M20 34 C16 24 24 16 32 20 C37 15 43 15 48 20 C56 16 64 24 60 34" stroke={av.hair} strokeWidth="4.5" strokeLinecap="round" fill="none" />
+                  <path d="M35 44 H45" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" />
+                </g>
+              )}
+              {!["sheldon","leonard","penny","howard","raj","bernadette","amy","einstein"].includes(av.id) && (
+                <path d="M25 34 C25 20 55 20 55 34 C50 26 30 26 25 34 Z" fill={av.hair} />
+              )}
 
-  const [selectedOption, setSelectedOption] = useState(null);
-  const [lockedAnswer, setLockedAnswer] = useState(null);
-  const [lastRoundEarned, setLastRoundEarned] = useState(0);
-  const [totalScore, setTotalScore] = useState(0);
-  const [correctCount, setCorrectCount] = useState(0);
-  const [history, setHistory] = useState([]);
+              <circle cx="35" cy="36" r="2.2" fill="#2A2933" />
+              <circle cx="45" cy="36" r="2.2" fill="#2A2933" />
 
-  const lockedRef = useRef(null);
-  const secondsRef = useRef(ROUND_DURATION);
+              {av.glasses && (
+                <g stroke="#2A2933" strokeWidth="1.6" fill="rgba(255,255,255,0.25)">
+                  <circle cx="35" cy="36" r="5.2" />
+                  <circle cx="45" cy="36" r="5.2" />
+                  <line x1="40.2" y1="36" x2="39.8" y2="36" />
+                </g>
+              )}
 
-  const currentQuestion =
-    QUESTIONS[questionIndex] || QUESTIONS[0];
+              <path d="M36 42 Q40 45.5 44 42" stroke="#2A2933" strokeWidth="2" strokeLinecap="round" fill="none" />
+            </g>
+          )}
+        </svg>
+      );
+    }
 
-  useEffect(() => {
-    lockedRef.current = lockedAnswer;
-  }, [lockedAnswer]);
+    function computePoints(isCorrect, secondsLeft) {
+      if (!isCorrect) return 0;
+      const clamped = Math.max(0, Math.min(ROUND_DURATION, Number(secondsLeft) || 0));
+      const bonus = Math.round((clamped / ROUND_DURATION) * MAX_SPEED_BONUS);
+      return BASE_POINTS + bonus;
+    }
 
-  useEffect(() => {
-    secondsRef.current = secondsLeft;
-  }, [secondsLeft]);
+    function App() {
+      // "cover" | "setup" | "countdown" | "question" | "reveal" | "final"
+      const [screen, setScreen] = useState("cover");
+      const [playerName, setPlayerName] = useState("");
+      const [selectedAvatar, setSelectedAvatar] = useState(AVATARS[0].id);
+      const [selectedColor, setSelectedColor] = useState(PLAYER_COLORS[0]);
+      const [avatarFilter, setAvatarFilter] = useState("all");
 
-  useEffect(() => {
-    if (screen !== "countdown") return;
+      const [countdownValue, setCountdownValue] = useState(3);
+      const [questionIndex, setQuestionIndex] = useState(0);
+      const [secondsLeft, setSecondsLeft] = useState(ROUND_DURATION);
 
-    setCountdownValue(3);
+      const [selectedOption, setSelectedOption] = useState(null);
+      const [lockedAnswer, setLockedAnswer] = useState(null);
+      const [lastRoundEarned, setLastRoundEarned] = useState(0);
+      const [totalScore, setTotalScore] = useState(0);
+      const [correctCount, setCorrectCount] = useState(0);
+      const [history, setHistory] = useState([]);
 
-    const t1 = setTimeout(
-      () => setCountdownValue(2),
-      900
-    );
+      const lockedRef = useRef(null);
+      const secondsRef = useRef(ROUND_DURATION);
+      const currentQuestion = QUESTIONS[questionIndex] || QUESTIONS[0];
 
-    const t2 = setTimeout(
-      () => setCountdownValue(1),
-      1800
-    );
+      useEffect(() => {
+        lockedRef.current = lockedAnswer;
+      }, [lockedAnswer]);
 
-    const t3 = setTimeout(() => {
-      setQuestionIndex(0);
-      setSelectedOption(null);
-      setLockedAnswer(null);
-      lockedRef.current = null;
-      setLastRoundEarned(0);
-      setTotalScore(0);
-      setCorrectCount(0);
-      setHistory([]);
-      setSecondsLeft(ROUND_DURATION);
-      secondsRef.current = ROUND_DURATION;
-      setScreen("question");
-    }, 2700);
+      useEffect(() => {
+        secondsRef.current = secondsLeft;
+      }, [secondsLeft]);
 
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-    };
-  }, [screen]);
+      // Contagem regressiva 3, 2, 1 antes da primeira pergunta
+      useEffect(() => {
+        if (screen !== "countdown") return;
+        setCountdownValue(3);
 
-  useEffect(() => {
-    if (screen !== "question") return;
+        const t1 = setTimeout(() => setCountdownValue(2), 900);
+        const t2 = setTimeout(() => setCountdownValue(1), 1800);
+        const t3 = setTimeout(() => {
+          setQuestionIndex(0);
+          setSelectedOption(null);
+          setLockedAnswer(null);
+          lockedRef.current = null;
+          setLastRoundEarned(0);
+          setTotalScore(0);
+          setCorrectCount(0);
+          setHistory([]);
+          setSecondsLeft(ROUND_DURATION);
+          secondsRef.current = ROUND_DURATION;
+          setScreen("question");
+        }, 2700);
 
-    const interval = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          secondsRef.current = 0;
-          finishRound();
-          return 0;
+        return () => {
+          clearTimeout(t1);
+          clearTimeout(t2);
+          clearTimeout(t3);
+        };
+      }, [screen]);
+
+      // Cronômetro sincronizado de 30s da rodada atual
+      useEffect(() => {
+        if (screen !== "question") return;
+
+        const interval = setInterval(() => {
+          setSecondsLeft((prev) => {
+            if (prev <= 1) {
+              clearInterval(interval);
+              secondsRef.current = 0;
+              finishRound();
+              return 0;
+            }
+            const next = prev - 1;
+            secondsRef.current = next;
+            return next;
+          });
+        }, 1000);
+
+        return () => clearInterval(interval);
+      }, [screen, questionIndex]);
+
+      // Revelação da resposta + explicação científica por 7s e avanço automático
+      useEffect(() => {
+        if (screen !== "reveal") return;
+
+        const nextTimer = setTimeout(() => {
+          if (questionIndex + 1 < QUESTIONS.length) {
+            const nextIdx = questionIndex + 1;
+            setQuestionIndex(nextIdx);
+            setSelectedOption(null);
+            setLockedAnswer(null);
+            lockedRef.current = null;
+            setLastRoundEarned(0);
+            setSecondsLeft(ROUND_DURATION);
+            secondsRef.current = ROUND_DURATION;
+            setScreen("question");
+          } else {
+            setScreen("final");
+          }
+        }, 7000);
+
+        return () => clearTimeout(nextTimer);
+      }, [screen, questionIndex]);
+
+      function handleSelectOption(letter) {
+        if (screen !== "question" || lockedRef.current) return;
+        setSelectedOption(letter);
+        setLockedAnswer(letter);
+        lockedRef.current = letter;
+      }
+
+      function finishRound() {
+        const chosen = lockedRef.current;
+        const q = QUESTIONS[questionIndex];
+        const isCorrect = Boolean(chosen && chosen === q.correct);
+        const earned = computePoints(isCorrect, secondsRef.current);
+
+        setLastRoundEarned(earned);
+        setTotalScore((prev) => prev + earned);
+        if (isCorrect) {
+          setCorrectCount((prev) => prev + 1);
         }
 
-        const next = prev - 1;
-        secondsRef.current = next;
-        return next;
-      });
-    }, 1000);
+        setHistory((prev) => {
+          if (prev.some((item) => item.questionId === q.id)) return prev;
+          return [
+            ...prev,
+            {
+              questionId: q.id,
+              chosen: chosen || "—",
+              correct: q.correct,
+              isCorrect,
+              earned
+            }
+          ];
+        });
 
-    return () => clearInterval(interval);
-  }, [screen, questionIndex]);
+        setScreen("reveal");
+      }
 
-  useEffect(() => {
-    if (screen !== "reveal") return;
+      const filteredAvatars = useMemo(() => {
+        if (avatarFilter === "bbt") {
+          return AVATARS.filter((a) => ["sheldon", "leonard", "penny", "howard", "raj", "bernadette", "amy"].includes(a.id));
+        }
+        if (avatarFilter === "science") {
+          return AVATARS.filter((a) => ["pedro", "ulisses", "elton", "marielle", "newton", "einstein", "curie"].includes(a.id));
+        }
+        return AVATARS;
+      }, [avatarFilter]);
 
-    const nextTimer = setTimeout(() => {
-      if (questionIndex + 1 < QUESTIONS.length) {
-        const nextIdx = questionIndex + 1;
+      function handleStartFromSetup(e) {
+        e.preventDefault();
+        const trimmed = playerName.trim();
+        if (!trimmed) return;
+        setPlayerName(trimmed);
+        setScreen("countdown");
+      }
 
-        setQuestionIndex(nextIdx);
+      function handlePlayAgain() {
+        setQuestionIndex(0);
         setSelectedOption(null);
         setLockedAnswer(null);
         lockedRef.current = null;
         setLastRoundEarned(0);
+        setTotalScore(0);
+        setCorrectCount(0);
+        setHistory([]);
         setSecondsLeft(ROUND_DURATION);
         secondsRef.current = ROUND_DURATION;
-        setScreen("question");
-      } else {
-        setScreen("final");
-      }
-    }, 7000);
-
-    return () => clearTimeout(nextTimer);
-  }, [screen, questionIndex]);
-
-  function handleSelectOption(letter) {
-    if (
-      screen !== "question" ||
-      lockedRef.current
-    ) {
-      return;
-    }
-
-    setSelectedOption(letter);
-    setLockedAnswer(letter);
-    lockedRef.current = letter;
-  }
-
-  function finishRound() {
-    const chosen = lockedRef.current;
-    const q = QUESTIONS[questionIndex];
-
-    const isCorrect =
-      Boolean(chosen && chosen === q.correct);
-
-    const earned = computePoints(
-      isCorrect,
-      secondsRef.current
-    );
-
-    setLastRoundEarned(earned);
-    setTotalScore((prev) => prev + earned);
-
-    if (isCorrect) {
-      setCorrectCount((prev) => prev + 1);
-    }
-
-    setHistory((prev) => {
-      if (
-        prev.some(
-          (item) =>
-            item.questionId === q.id
-        )
-      ) {
-        return prev;
+        setScreen("setup");
       }
 
-      return [
-        ...prev,
-        {
-          questionId: q.id,
-          chosen: chosen || "—",
-          correct: q.correct,
-          isCorrect,
-          earned
-        }
-      ];
-    });
+      const timerPercent = Math.max(0, Math.min(100, (secondsLeft / ROUND_DURATION) * 100));
+      const timerColor =
+        secondsLeft > 15 ? "#6FA388" : secondsLeft > 7 ? "#D9B44A" : "#C87D8B";
 
-    setScreen("reveal");
-  }
-
-  const filteredAvatars = useMemo(() => {
-    if (avatarFilter === "bbt") {
-      return AVATARS.filter((a) =>
-        [
-          "sheldon",
-          "leonard",
-          "penny",
-          "howard",
-          "raj",
-          "bernadette",
-          "amy"
-        ].includes(a.id)
-      );
-    }
-
-    if (avatarFilter === "science") {
-      return AVATARS.filter(
-        (a) =>
-          !a.creature &&
-          ![
-            "sheldon",
-            "leonard",
-            "penny",
-            "howard",
-            "raj",
-            "bernadette",
-            "amy"
-          ].includes(a.id)
-      );
-    }
-
-    if (avatarFilter === "atomic") {
-      return AVATARS.filter(
-        (a) => Boolean(a.creature)
-      );
-    }
-
-    return AVATARS;
-  }, [avatarFilter]);
-
-  function handleStartFromSetup(e) {
-    e.preventDefault();
-
-    const trimmed = playerName.trim();
-
-    if (!trimmed) return;
-
-    setPlayerName(trimmed);
-    setScreen("countdown");
-  }
-
-  function handlePlayAgain() {
-    setQuestionIndex(0);
-    setSelectedOption(null);
-    setLockedAnswer(null);
-    lockedRef.current = null;
-    setLastRoundEarned(0);
-    setTotalScore(0);
-    setCorrectCount(0);
-    setHistory([]);
-    setSecondsLeft(ROUND_DURATION);
-    secondsRef.current = ROUND_DURATION;
-    setScreen("setup");
-  }
-
-  const timerPercent = Math.max(
-    0,
-    Math.min(
-      100,
-      (secondsLeft / ROUND_DURATION) * 100
-    )
-  );
-
-  const timerColor =
-    secondsLeft > 15
-      ? "#6FA388"
-      : secondsLeft > 7
-      ? "#D9B44A"
-      : "#C87D8B";
-
-  return (
-    <main className="app-shell">
-
-      <header
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "12px",
-          marginBottom: "18px",
-          flexWrap: "wrap"
-        }}
-      >
-        <button
-          type="button"
-          onClick={() => setScreen("cover")}
-          style={{
-            background: "transparent",
-            border: "none",
-            padding: 0,
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            textAlign: "left"
-          }}
-        >
-          <span
-            style={{
-              width: "36px",
-              height: "36px",
-              borderRadius: "12px",
-              background: "var(--lavender)",
-              color: "var(--lavender-deep)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily: "'Fredoka', sans-serif",
-              fontWeight: 700,
-              fontSize: "1.1rem"
-            }}
-          >
-            ⚛
-          </span>
-
-          <div>
-            <div
-              className="font-display"
-              style={{
-                fontWeight: 700,
-                fontSize: "1rem",
-                color: "var(--text-main)"
-              }}
-            >
-              DESAFIO ATÔMICO
-            </div>
-
-            <div
-              style={{
-                fontSize: "0.75rem",
-                color: "var(--text-muted)",
-                fontWeight: 600
-              }}
-            >
-              Modelo de Bohr • 8 questões
-            </div>
-          </div>
-        </button>
-
-        {screen !== "cover" && (
-          <div
+      return (
+        <main className="app-shell">
+          {/* Topo discreto de navegação */}
+          <header
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "10px"
+              justifyContent: "space-between",
+              gap: "12px",
+              marginBottom: "18px",
+              flexWrap: "wrap"
             }}
           >
-            {playerName && (
-              <div
+            <button
+              type="button"
+              onClick={() => setScreen("cover")}
+              style={{
+                background: "transparent",
+                border: "none",
+                padding: 0,
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                textAlign: "left"
+              }}
+            >
+              <span
                 style={{
+                  width: "36px",
+                  height: "36px",
+                  borderRadius: "12px",
+                  background: "var(--lavender)",
+                  color: "var(--lavender-deep)",
                   display: "flex",
                   alignItems: "center",
-                  gap: "8px",
-                  background: "#FFFFFF",
-                  padding: "5px 12px 5px 6px",
-                  borderRadius: "999px",
-                  border: "1px solid var(--border-soft)",
-                  boxShadow: "var(--shadow-soft)"
+                  justifyContent: "center",
+                  fontFamily: "'Fredoka', sans-serif",
+                  fontWeight: 700,
+                  fontSize: "1.1rem"
                 }}
               >
-                <CharacterAvatar
-                  avatarId={selectedAvatar}
-                  colorHex={selectedColor.hex}
-                  size={28}
-                />
+                ⚛
+              </span>
+              <div>
+                <div className="font-display" style={{ fontWeight: 700, fontSize: "1rem", color: "var(--text-main)" }}>
+                  DESAFIO ATÔMICO
+                </div>
+                <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 600 }}>
+                  Modelo de Bohr • 8 questões
+                </div>
+              </div>
+            </button>
 
-                <span
-                  style={{
-                    fontWeight: 700,
-                    fontSize: "0.86rem"
-                  }}
-                >
-                  {playerName}
+            {screen !== "cover" && (
+              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                {playerName && (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      background: "#FFFFFF",
+                      padding: "5px 12px 5px 6px",
+                      borderRadius: "999px",
+                      border: "1px solid var(--border-soft)",
+                      boxShadow: "var(--shadow-soft)"
+                    }}
+                  >
+                    <CharacterAvatar avatarId={selectedAvatar} colorHex={selectedColor.hex} size={28} />
+                    <span style={{ fontWeight: 700, fontSize: "0.86rem" }}>{playerName}</span>
+                  </div>
+                )}
+                <span className="pill pill-butter" style={{ fontSize: "0.86rem" }}>
+                  ★ {totalScore.toLocaleString("pt-BR")} pts
                 </span>
               </div>
             )}
+          </header>
 
-            <span
-              className="pill pill-butter"
-              style={{ fontSize: "0.86rem" }}
-            >
-              ★ {totalScore.toLocaleString("pt-BR")} pts
-            </span>
-          </div>
-        )}
-      </header>
+          {/* 1. CAPA DO TRABALHO */}
+          {screen === "cover" && (
+            <section className="card animate-fade-up" style={{ textAlign: "center", padding: "36px 26px" }}>
+              <div style={{ display: "flex", justifyContent: "center", gap: "8px", flexWrap: "wrap", marginBottom: "14px" }}>
+                <span className="pill">Física &amp; Química</span>
+                <span className="pill pill-sage">Modelo Atômico de Bohr</span>
+              </div>
 
-      {screen === "cover" && (
-        <section
-          className="card animate-fade-up"
-          style={{
-            textAlign: "center",
-            padding: "36px 26px"
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              gap: "8px",
-              flexWrap: "wrap",
-              marginBottom: "14px"
-            }}
-          >
-            <span className="pill">
-              Física &amp; Química
-            </span>
+              <h1
+                style={{
+                  margin: "0 auto 10px",
+                  fontSize: "clamp(2rem, 5vw, 3rem)",
+                  lineHeight: 1.12,
+                  color: "var(--text-main)",
+                  maxWidth: "680px"
+                }}
+              >
+                DESAFIO ATÔMICO — MODELO DE BOHR
+              </h1>
 
-            <span className="pill pill-sage">
-              Modelo Atômico de Bohr
-            </span>
-          </div>
+              <p
+                style={{
+                  margin: "0 auto 24px",
+                  maxWidth: "560px",
+                  color: "var(--text-muted)",
+                  fontSize: "1.05rem",
+                  fontWeight: 500
+                }}
+              >
+                Teste seus conhecimentos sobre órbitas quantizadas, transições eletrônicas e espectros atômicos em uma rodada rápida de 8 perguntas.
+              </p>
 
-          <h1
-            style={{
-              margin: "0 auto 10px",
-              fontSize: "clamp(2rem, 5vw, 3rem)",
-              lineHeight: 1.12,
-              color: "var(--text-main)",
-              maxWidth: "680px"
-            }}
-          >
-            DESAFIO ATÔMICO — MODELO DE BOHR
-          </h1>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: "26px" }}>
+                <BohrAtomIllustration size={196} />
+              </div>
 
-          <p
-            style={{
-              margin: "0 auto 24px",
-              maxWidth: "560px",
-              color: "var(--text-muted)",
-              fontSize: "1.05rem",
-              fontWeight: 500
-            }}
-          >
-            Teste seus conhecimentos sobre órbitas
-            quantizadas, transições eletrônicas e
-            espectros atômicos em uma rodada rápida
-            de 8 perguntas.
-          </p>
-
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginBottom: "26px"
-            }}
-          >
-            <BohrAtomIllustration size={196} />
-          </div>
-
-          <div
-            style={{
-              background: "var(--bg-offwhite)",
-              border: "1px solid var(--border-soft)",
-              borderRadius: "22px",
-              padding: "18px 20px",
-              maxWidth: "640px",
-              margin: "0 auto 28px"
-            }}
-          >
-            <div
-              style={{
-                fontSize: "0.78rem",
-                fontWeight: 800,
-                textTransform: "uppercase",
-                letterSpacing: "0.06em",
-                color: "var(--lavender-deep)",
-                marginBottom: "10px"
-              }}
-            >
-              Equipe do Trabalho
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                gap: "8px",
-                flexWrap: "wrap"
-              }}
-            >
-              {TEAM_MEMBERS.map((member) => (
-                <span
-                  key={member}
-                  className="team-chip"
-                >
-                  {member}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => setScreen("setup")}
-            style={{
-              fontSize: "1.08rem",
-              padding: "16px 34px",
-              borderRadius: "20px"
-            }}
-          >
-            Iniciar
-            <span aria-hidden="true">
-              →
-            </span>
-          </button>
-        </section>
-      )}
-
-      {screen === "setup" && (
-        <section className="card animate-fade-up">
-          <div style={{ marginBottom: "22px" }}>
-            <span
-              className="pill pill-slate"
-              style={{ marginBottom: "10px" }}
-            >
-              Personalização do Jogador
-            </span>
-
-            <h2
-              style={{
-                margin: "4px 0 6px",
-                fontSize: "1.75rem"
-              }}
-            >
-              Prepare seu perfil atômico
-            </h2>
-
-            <p
-              style={{
-                margin: 0,
-                color: "var(--text-muted)",
-                fontSize: "0.95rem"
-              }}
-            >
-              Escolha seu nome ou apelido, uma cor
-              delicada e seu personagem favorito
-              entre 27 avatares.
-            </p>
-          </div>
-
-          <form onSubmit={handleStartFromSetup}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fit, minmax(260px, 1fr))",
-                gap: "20px",
-                marginBottom: "24px",
-                alignItems: "center",
-                background: "var(--bg-offwhite)",
-                padding: "18px",
-                borderRadius: "22px",
-                border:
-                  "1px solid var(--border-soft)"
-              }}
-            >
-              <div>
-                <label
-                  htmlFor="player-name-input"
+              <div
+                style={{
+                  background: "var(--bg-offwhite)",
+                  border: "1px solid var(--border-soft)",
+                  borderRadius: "22px",
+                  padding: "18px 20px",
+                  maxWidth: "640px",
+                  margin: "0 auto 28px"
+                }}
+              >
+                <div
                   style={{
-                    display: "block",
-                    fontWeight: 700,
-                    fontSize: "0.9rem",
-                    marginBottom: "8px"
+                    fontSize: "0.78rem",
+                    fontWeight: 800,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.06em",
+                    color: "var(--lavender-deep)",
+                    marginBottom: "10px"
                   }}
                 >
-                  Nome ou apelido
-                </label>
+                  Equipe do Trabalho
+                </div>
+                <div style={{ display: "flex", justifyContent: "center", gap: "8px", flexWrap: "wrap" }}>
+                  {TEAM_MEMBERS.map((member) => (
+                    <span key={member} className="team-chip">
+                      {member}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
-                <input
-                  id="player-name-input"
-                  type="text"
-                  className="input-field"
-                  placeholder="Ex.: Lívia, Sheldon, Raio-X..."
-                  maxLength={24}
-                  value={playerName}
-                  onChange={(e) =>
-                    setPlayerName(e.target.value)
-                  }
-                  required
-                />
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setScreen("setup")}
+                style={{ fontSize: "1.08rem", padding: "16px 34px", borderRadius: "20px" }}
+              >
+                Iniciar
+                <span aria-hidden="true">→</span>
+              </button>
+            </section>
+          )}
 
+          {/* 2. PERSONALIZAÇÃO (NOME / APELIDO, AVATAR E COR) */}
+          {screen === "setup" && (
+            <section className="card animate-fade-up">
+              <div style={{ marginBottom: "22px" }}>
+                <span className="pill pill-slate" style={{ marginBottom: "10px" }}>
+                  Personalização do Jogador
+                </span>
+                <h2 style={{ margin: "4px 0 6px", fontSize: "1.75rem" }}>
+                  Prepare seu perfil atômico
+                </h2>
+                <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "0.95rem" }}>
+                  Escolha seu nome ou apelido, uma cor delicada e seu personagem favorito entre 27 avatares.
+                </p>
+              </div>
+
+              <form onSubmit={handleStartFromSetup}>
                 <div
-                  style={{ marginTop: "16px" }}
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                    gap: "20px",
+                    marginBottom: "24px",
+                    alignItems: "center",
+                    background: "var(--bg-offwhite)",
+                    padding: "18px",
+                    borderRadius: "22px",
+                    border: "1px solid var(--border-soft)"
+                  }}
                 >
-                  <div
-                    style={{
-                      fontWeight: 700,
-                      fontSize: "0.9rem",
-                      marginBottom: "8px"
-                    }}
-                  >
-                    Cor de identificação (
-                    {selectedColor.name})
+                  <div>
+                    <label
+                      htmlFor="player-name-input"
+                      style={{ display: "block", fontWeight: 700, fontSize: "0.9rem", marginBottom: "8px" }}
+                    >
+                      Nome ou apelido
+                    </label>
+                    <input
+                      id="player-name-input"
+                      type="text"
+                      className="input-field"
+                      placeholder="Ex.: Lívia, Sheldon, Raio-X..."
+                      maxLength={24}
+                      value={playerName}
+                      onChange={(e) => setPlayerName(e.target.value)}
+                      required
+                    />
+
+                    <div style={{ marginTop: "16px" }}>
+                      <div style={{ fontWeight: 700, fontSize: "0.9rem", marginBottom: "8px" }}>
+                        Cor de identificação ({selectedColor.name})
+                      </div>
+                      <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                        {PLAYER_COLORS.map((c) => (
+                          <button
+                            key={c.name}
+                            type="button"
+                            className={`color-swatch ${selectedColor.name === c.name ? "selected" : ""}`}
+                            style={{ backgroundColor: c.hex }}
+                            title={c.name}
+                            aria-label={`Escolher cor ${c.name}`}
+                            onClick={() => setSelectedColor(c)}
+                          />
+                        ))}
+                      </div>
+                    </div>
                   </div>
 
                   <div
                     style={{
                       display: "flex",
-                      gap: "10px",
-                      flexWrap: "wrap"
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "14px",
+                      borderRadius: "20px",
+                      background: "#FFFFFF",
+                      border: `2px solid ${selectedColor.hex}`
                     }}
                   >
-                    {PLAYER_COLORS.map((c) => (
-                      <button
-                        key={c.name}
-                        type="button"
-                        className={`color-swatch ${
-                          selectedColor.name ===
-                          c.name
-                            ? "selected"
-                            : ""
-                        }`}
-                        style={{
-                          backgroundColor: c.hex
-                        }}
-                        title={c.name}
-                        aria-label={`Escolher cor ${c.name}`}
-                        onClick={() =>
-                          setSelectedColor(c)
-                        }
-                      />
-                    ))}
+                    <CharacterAvatar avatarId={selectedAvatar} colorHex={selectedColor.hex} size={84} />
+                    <div style={{ marginTop: "10px", fontWeight: 800, fontSize: "1.02rem" }}>
+                      {playerName.trim() || "Seu apelido"}
+                    </div>
+                    <div style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 600 }}>
+                      {(AVATARS.find((a) => a.id === selectedAvatar) || AVATARS[0]).name}
+                    </div>
                   </div>
                 </div>
-              </div>
 
+                {/* Seletor de 27 Avatares */}
+                <div style={{ marginBottom: "24px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: "10px",
+                      flexWrap: "wrap",
+                      marginBottom: "12px"
+                    }}
+                  >
+                    <span style={{ fontWeight: 700, fontSize: "0.95rem" }}>
+                      Escolha seu avatar (27 personagens)
+                    </span>
+                    <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                      {[
+                        { key: "all", label: "Todos (27)" },
+                        { key: "bbt", label: "Big Bang Theory" },
+                        { key: "science", label: "Cientistas" },
+                        { key: "atomic", label: "Átomos & Lab" }
+                      ].map((tab) => (
+                        <button
+                          key={tab.key}
+                          type="button"
+                          className={`btn btn-sm ${avatarFilter === tab.key ? "btn-primary" : "btn-secondary"}`}
+                          onClick={() => setAvatarFilter(tab.key)}
+                        >
+                          {tab.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="avatar-grid">
+                    {filteredAvatars.map((av) => {
+                      const active = selectedAvatar === av.id;
+                      return (
+                        <button
+                          key={av.id}
+                          type="button"
+                          className={`avatar-btn ${active ? "selected" : ""}`}
+                          onClick={() => setSelectedAvatar(av.id)}
+                          aria-pressed={active}
+                        >
+                          <CharacterAvatar avatarId={av.id} colorHex={selectedColor.hex} size={52} />
+                          <span className="avatar-label">{av.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
+                  <button type="button" className="btn btn-secondary" onClick={() => setScreen("cover")}>
+                    ← Voltar à capa
+                  </button>
+                  <button
+                    type="submit"
+                    className="btn btn-sage"
+                    disabled={!playerName.trim()}
+                    style={{ padding: "15px 30px" }}
+                  >
+                    Começar desafio
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+          )}
+
+          {/* 3. CONTAGEM REGRESSIVA 3, 2, 1 */}
+          {screen === "countdown" && (
+            <section
+              className="card animate-fade-up"
+              style={{
+                textAlign: "center",
+                padding: "56px 24px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: "360px"
+              }}
+            >
+              <span className="pill" style={{ marginBottom: "18px" }}>
+                Preparar para a primeira órbita
+              </span>
+              <div
+                key={countdownValue}
+                className="font-display"
+                style={{
+                  fontSize: "clamp(4.5rem, 14vw, 7rem)",
+                  fontWeight: 700,
+                  lineHeight: 1,
+                  color: "var(--lavender-deep)",
+                  animation: "popCountdown 0.45s ease both"
+                }}
+              >
+                {countdownValue}
+              </div>
+              <p style={{ marginTop: "16px", color: "var(--text-muted)", fontWeight: 600 }}>
+                8 perguntas • 30 segundos por questão • bônus de velocidade ativo
+              </p>
+            </section>
+          )}
+
+          {/* 4. RODADA DE PERGUNTA (30s) */}
+          {screen === "question" && (
+            <section className="card animate-fade-up">
               <div
                 style={{
                   display: "flex",
-                  flexDirection: "column",
                   alignItems: "center",
-                  justifyContent: "center",
-                  padding: "14px",
-                  borderRadius: "20px",
-                  background: "#FFFFFF",
-                  border:
-                    `2px solid ${selectedColor.hex}`
+                  justifyContent: "space-between",
+                  gap: "12px",
+                  marginBottom: "12px",
+                  flexWrap: "wrap"
                 }}
               >
-                <CharacterAvatar
-                  avatarId={selectedAvatar}
-                  colorHex={selectedColor.hex}
-                  size={84}
-                />
+                <span className="pill pill-slate">
+                  Pergunta {questionIndex + 1} de {QUESTIONS.length}
+                </span>
 
                 <div
                   style={{
-                    marginTop: "8px",
-                    fontWeight: 800
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    padding: "6px 14px",
+                    borderRadius: "999px",
+                    background: secondsLeft <= 7 ? "var(--rose-soft)" : "var(--bg-offwhite)",
+                    color: secondsLeft <= 7 ? "var(--rose-deep)" : "var(--text-main)",
+                    fontWeight: 800,
+                    fontSize: "0.92rem"
                   }}
                 >
-                  {AVATARS.find(
-                    (a) => a.id === selectedAvatar
-                  )?.name}
+                  <span>⏱</span>
+                  <span>{secondsLeft}s</span>
                 </div>
               </div>
-            </div>
 
-            <div
-              style={{
-                marginBottom: "16px"
-              }}
-            >
+              <div className="timer-track" style={{ marginBottom: "22px" }}>
+                <div
+                  className="timer-fill"
+                  style={{
+                    width: `${timerPercent}%`,
+                    backgroundColor: timerColor
+                  }}
+                />
+              </div>
+
+              <h2
+                style={{
+                  margin: "0 0 22px",
+                  fontSize: "clamp(1.22rem, 2.8vw, 1.52rem)",
+                  lineHeight: 1.38,
+                  color: "var(--text-main)"
+                }}
+              >
+                {currentQuestion.statement}
+              </h2>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                {["A", "B", "C", "D"].map((letter) => {
+                  const isChosen = lockedAnswer === letter;
+                  return (
+                    <button
+                      key={letter}
+                      type="button"
+                      className={`option-card ${isChosen ? "chosen" : ""}`}
+                      disabled={Boolean(lockedAnswer)}
+                      onClick={() => handleSelectOption(letter)}
+                    >
+                      <span className="option-letter">{letter}</span>
+                      <span style={{ paddingTop: "5px", flex: 1 }}>{currentQuestion.options[letter]}</span>
+                      {isChosen && (
+                        <span
+                          style={{
+                            fontSize: "0.78rem",
+                            fontWeight: 800,
+                            padding: "4px 10px",
+                            borderRadius: "999px",
+                            background: "var(--lavender-deep)",
+                            color: "#FFFFFF",
+                            alignSelf: "center"
+                          }}
+                        >
+                          Marcada
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {lockedAnswer && (
+                <div
+                  style={{
+                    marginTop: "20px",
+                    padding: "14px 18px",
+                    borderRadius: "18px",
+                    background: "var(--lavender)",
+                    color: "var(--lavender-deep)",
+                    fontWeight: 700,
+                    fontSize: "0.92rem",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "12px",
+                    flexWrap: "wrap"
+                  }}
+                >
+                  <span>
+                    Resposta <strong>{lockedAnswer}</strong> registrada! Aguardando o término dos 30s para revelar o gabarito.
+                  </span>
+                  <span>{secondsLeft}s restantes</span>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* 5. REVELAÇÃO DA RESPOSTA + EXPLICAÇÃO CIENTÍFICA (AVANÇO AUTOMÁTICO) */}
+          {screen === "reveal" && (
+            <section className="card animate-fade-up">
               <div
                 style={{
                   display: "flex",
-                  gap: "8px",
-                  flexWrap: "wrap",
-                  marginBottom: "12px"
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "12px",
+                  marginBottom: "14px",
+                  flexWrap: "wrap"
                 }}
               >
-                {[
-                  ["all", "Todos"],
-                  ["bbt", "The Big Bang Theory"],
-                  ["science", "Cientistas"],
-                  ["atomic", "Atômicos"]
-                ].map(([value, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    className={`btn btn-sm ${
-                      avatarFilter === value
-                        ? "btn-primary"
-                        : "btn-secondary"
-                    }`}
-                    onClick={() =>
-                      setAvatarFilter(value)
-                    }
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="avatar-grid">
-                {filteredAvatars.map((avatar) => (
-                  <button
-                    key={avatar.id}
-                    type="button"
-                    className={`avatar-btn ${
-                      selectedAvatar === avatar.id
-                        ? "selected"
-                        : ""
-                    }`}
-                    onClick={() =>
-                      setSelectedAvatar(avatar.id)
-                    }
-                  >
-                    <CharacterAvatar
-                      avatarId={avatar.id}
-                      colorHex={selectedColor.hex}
-                      size={56}
-                    />
-
-                    <span className="avatar-label">
-                      {avatar.name}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "flex-end",
-                marginTop: "22px"
-              }}
-            >
-              <button
-                type="submit"
-                className="btn btn-primary"
-                style={{
-                  padding: "15px 28px"
-                }}
-              >
-                Começar desafio →
-              </button>
-            </div>
-          </form>
-        </section>
-      )}
-
-      {screen === "countdown" && (
-        <section
-          className="card animate-fade-up"
-          style={{
-            minHeight: "520px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            textAlign: "center"
-          }}
-        >
-          <div>
-            <span className="pill pill-sage">
-              Preparado?
-            </span>
-
-            <h2
-              style={{
-                margin:
-                  "16px 0 4px",
-                fontSize: "1.7rem"
-              }}
-            >
-              O desafio começa em...
-            </h2>
-
-            <div
-              key={countdownValue}
-              style={{
-                fontFamily: "'Fredoka', sans-serif",
-                fontSize:
-                  "clamp(6rem, 22vw, 10rem)",
-                lineHeight: 1,
-                color:
-                  "var(--lavender-deep)",
-                animation:
-                  "popCountdown 0.8s ease both"
-              }}
-            >
-              {countdownValue}
-            </div>
-
-            <p
-              style={{
-                color:
-                  "var(--text-muted)",
-                marginTop: "12px"
-              }}
-            >
-              8 perguntas • 30 segundos por rodada
-            </p>
-          </div>
-        </section>
-      )}
-
-      {screen === "question" && (
-        <section className="card animate-fade-up">
-
-          <div
-            style={{
-              display: "flex",
-              justifyContent:
-                "space-between",
-              alignItems: "center",
-              gap: "14px",
-              flexWrap: "wrap",
-              marginBottom: "16px"
-            }}
-          >
-            <div>
-              <span className="pill">
-                Questão{" "}
-                {questionIndex + 1} de{" "}
-                {QUESTIONS.length}
-              </span>
-            </div>
-
-            <div
-              style={{
-                fontFamily:
-                  "'Fredoka', sans-serif",
-                fontSize: "1.5rem",
-                color:
-                  secondsLeft <= 7
-                    ? "var(--rose-deep)"
-                    : "var(--text-main)"
-              }}
-            >
-              {secondsLeft}s
-            </div>
-          </div>
-
-          <div className="timer-track">
-            <div
-              className="timer-fill"
-              style={{
-                width:
-                  `${timerPercent}%`,
-                backgroundColor:
-                  timerColor
-              }}
-            />
-          </div>
-
-          <div
-            style={{
-              marginTop: "24px",
-              marginBottom: "24px"
-            }}
-          >
-            <h2
-              style={{
-                margin: 0,
-                fontSize:
-                  "clamp(1.25rem, 3vw, 1.75rem)",
-                lineHeight: 1.3
-              }}
-            >
-              {currentQuestion.statement}
-            </h2>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gap: "12px"
-            }}
-          >
-            {Object.entries(
-              currentQuestion.options
-            ).map(([letter, text]) => (
-              <button
-                key={letter}
-                type="button"
-                className={`option-card ${
-                  selectedOption === letter
-                    ? "chosen"
-                    : ""
-                }`}
-                onClick={() =>
-                  handleSelectOption(letter)
-                }
-                disabled={Boolean(
-                  lockedAnswer
-                )}
-              >
-                <span className="option-letter">
-                  {letter}
+                <span className="pill pill-slate">
+                  Gabarito • Pergunta {questionIndex + 1} de {QUESTIONS.length}
                 </span>
 
                 <span
-                  style={{
-                    paddingTop: "4px"
-                  }}
+                  className={`pill ${lastRoundEarned > 0 ? "pill-sage" : "pill-butter"}`}
+                  style={{ fontSize: "0.9rem" }}
                 >
-                  {text}
+                  {lastRoundEarned > 0
+                    ? `+${lastRoundEarned.toLocaleString("pt-BR")} pts na rodada`
+                    : "0 pt nesta rodada"}
                 </span>
-              </button>
-            ))}
-          </div>
+              </div>
 
-          <div
-            style={{
-              marginTop: "22px",
-              padding: "14px 16px",
-              borderRadius: "18px",
-              background:
-                "var(--bg-offwhite)",
-              color:
-                "var(--text-muted)",
-              fontSize: "0.88rem",
-              fontWeight: 600,
-              textAlign: "center"
-            }}
-          >
-            Escolha uma alternativa.
-            A resposta será revelada
-            automaticamente.
-          </div>
-        </section>
-      )}
+              <h2 style={{ margin: "0 0 18px", fontSize: "clamp(1.18rem, 2.5vw, 1.42rem)", lineHeight: 1.38 }}>
+                {currentQuestion.statement}
+              </h2>
 
-      {screen === "reveal" && (
-        <section
-          className="card animate-fade-up"
-          style={{
-            textAlign: "center"
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              justifyContent:
-                "center",
-              gap: "8px",
-              flexWrap: "wrap"
-            }}
-          >
-            {history[
-              history.length - 1
-            ]?.isCorrect ? (
-              <span className="pill pill-sage">
-                ✓ Resposta correta
-              </span>
-            ) : (
-              <span
-                className="pill"
-                style={{
-                  background:
-                    "var(--rose-soft)",
-                  color:
-                    "var(--rose-deep)"
-                }}
-              >
-                Resposta incorreta
-              </span>
-            )}
-          </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "22px" }}>
+                {["A", "B", "C", "D"].map((letter) => {
+                  const isCorrect = currentQuestion.correct === letter;
+                  const isUserWrong = lockedAnswer === letter && !isCorrect;
+                  let cls = "option-card";
+                  if (isCorrect) cls += " correct-reveal";
+                  else if (isUserWrong) cls += " wrong-reveal";
 
-          <h2
-            style={{
-              margin:
-                "16px 0 8px",
-              fontSize:
-                "clamp(1.5rem, 4vw, 2rem)"
-            }}
-          >
-            {history[
-              history.length - 1
-            ]?.isCorrect
-              ? `+${lastRoundEarned} pontos`
-              : "0 pontos nesta rodada"}
-          </h2>
-
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "10px",
-              padding: "8px 14px",
-              borderRadius: "999px",
-              background:
-                "var(--bg-offwhite)",
-              fontWeight: 700,
-              color:
-                "var(--text-muted)",
-              fontSize: "0.9rem"
-            }}
-          >
-            Sua resposta:{" "}
-            <strong>
-              {history[
-                history.length - 1
-              ]?.chosen || "—"}
-            </strong>
-            {" • "}
-            Correta:{" "}
-            <strong>
-              {currentQuestion.correct}
-            </strong>
-          </div>
-
-          <div
-            style={{
-              marginTop: "24px",
-              padding: "20px",
-              borderRadius: "22px",
-              background:
-                currentQuestion.correct ===
-                (history[
-                  history.length - 1
-                ]?.chosen)
-                  ? "var(--sage)"
-                  : "var(--bg-offwhite)",
-              border:
-                "1px solid var(--border-soft)",
-              textAlign: "left"
-            }}
-          >
-            <div
-              style={{
-                fontSize:
-                  "0.78rem",
-                fontWeight: 800,
-                textTransform:
-                  "uppercase",
-                letterSpacing:
-                  "0.06em",
-                color:
-                  "var(--lavender-deep)",
-                marginBottom:
-                  "8px"
-              }}
-            >
-              Explicação
-            </div>
-
-            <p
-              style={{
-                margin: 0,
-                fontSize:
-                  "0.95rem",
-                lineHeight: 1.65
-              }}
-            >
-              {currentQuestion.explanation}
-            </p>
-          </div>
-
-          <p
-            style={{
-              marginTop: "20px",
-              color:
-                "var(--text-muted)",
-              fontSize:
-                "0.85rem",
-              fontWeight: 600
-            }}
-          >
-            Próxima questão em 7 segundos...
-          </p>
-        </section>
-      )}
-
-      {screen === "final" && (
-        <section
-          className="card animate-fade-up"
-          style={{
-            textAlign: "center"
-          }}
-        >
-          <span className="pill pill-butter">
-            ✦ Desafio concluído
-          </span>
-
-          <h1
-            style={{
-              margin:
-                "16px 0 8px",
-              fontSize:
-                "clamp(2rem, 6vw, 3rem)"
-            }}
-          >
-            Parabéns, {playerName}!
-          </h1>
-
-          <p
-            style={{
-              margin:
-                "0 auto 26px",
-              maxWidth:
-                "560px",
-              color:
-                "var(--text-muted)",
-              fontSize:
-                "1rem"
-            }}
-          >
-            Você terminou as 8 questões
-            do Desafio Atômico.
-          </p>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(150px, 1fr))",
-              gap: "12px",
-              marginBottom:
-                "26px"
-            }}
-          >
-            <div
-              style={{
-                padding: "18px",
-                borderRadius:
-                  "20px",
-                background:
-                  "var(--lavender)",
-                border:
-                  "1px solid var(--border-soft)"
-              }}
-            >
-              <div
-                style={{
-                  fontSize:
-                    "0.78rem",
-                  fontWeight: 800,
-                  textTransform:
-                    "uppercase",
-                  color:
-                    "var(--lavender-deep)"
-                }}
-              >
-                Pontuação
+                  return (
+                    <div key={letter} className={cls} style={{ cursor: "default", transform: "none" }}>
+                      <span className="option-letter">{letter}</span>
+                      <span style={{ paddingTop: "5px", flex: 1 }}>{currentQuestion.options[letter]}</span>
+                      {isCorrect && (
+                        <span style={{ fontWeight: 800, fontSize: "0.84rem", alignSelf: "center" }}>
+                          ✓ Correta
+                        </span>
+                      )}
+                      {isUserWrong && (
+                        <span style={{ fontWeight: 800, fontSize: "0.84rem", alignSelf: "center" }}>
+                          Sua escolha
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
 
               <div
                 style={{
-                  fontFamily:
-                    "'Fredoka', sans-serif",
-                  fontSize:
-                    "2rem",
-                  marginTop:
-                    "4px"
+                  background: "var(--bg-offwhite)",
+                  borderLeft: "4px solid var(--sage-strong)",
+                  borderRadius: "18px",
+                  padding: "16px 18px",
+                  marginBottom: "16px"
                 }}
               >
-                {totalScore.toLocaleString(
-                  "pt-BR"
-                )}
+                <div style={{ fontWeight: 800, fontSize: "0.86rem", color: "var(--sage-deep)", marginBottom: "4px" }}>
+                  Explicação Científica
+                </div>
+                <p style={{ margin: 0, color: "var(--text-main)", fontSize: "0.95rem" }}>
+                  {currentQuestion.explanation}
+                </p>
               </div>
-            </div>
 
-            <div
-              style={{
-                padding: "18px",
-                borderRadius:
-                  "20px",
-                background:
-                  "var(--sage)",
-                border:
-                  "1px solid var(--border-soft)"
-              }}
-            >
+              <div style={{ textAlign: "center", fontSize: "0.84rem", color: "var(--text-muted)", fontWeight: 600 }}>
+                {questionIndex + 1 < QUESTIONS.length
+                  ? "Avançando automaticamente para a próxima pergunta..."
+                  : "Finalizando partida e preparando o resultado..."}
+              </div>
+            </section>
+          )}
+
+          {/* 6. RESULTADO FINAL */}
+          {screen === "final" && (
+            <section className="card animate-fade-up" style={{ position: "relative", overflow: "hidden" }}>
               <div
+                aria-hidden="true"
                 style={{
-                  fontSize:
-                    "0.78rem",
-                  fontWeight: 800,
-                  textTransform:
-                    "uppercase",
-                  color:
-                    "var(--sage-deep)"
+                  position: "pointer-events: none",
+                  display: "flex",
+                  justifyContent: "space-around",
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  pointerEvents: "none"
                 }}
               >
-                Acertos
-              </div>
-
-              <div
-                style={{
-                  fontFamily:
-                    "'Fredoka', sans-serif",
-                  fontSize:
-                    "2rem",
-                  marginTop:
-                    "4px"
-                }}
-              >
-                {correctCount}/
-                {QUESTIONS.length}
-              </div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              padding: "18px",
-              borderRadius:
-                "22px",
-              background:
-                "var(--bg-offwhite)",
-              border:
-                "1px solid var(--border-soft)",
-              marginBottom:
-                "24px"
-            }}
-          >
-            <div
-              style={{
-                fontWeight: 800,
-                marginBottom:
-                  "12px"
-              }}
-            >
-              Resumo das respostas
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gap: "8px"
-              }}
-            >
-              {history.map(
-                (item) => (
-                  <div
-                    key={
-                      item.questionId
-                    }
+                {["#8B77C9", "#6FA388", "#D9B44A", "#6486AD", "#C87D8B", "#8B77C9"].map((col, idx) => (
+                  <span
+                    key={idx}
                     style={{
-                      display:
-                        "flex",
-                      justifyContent:
-                        "space-between",
-                      alignItems:
-                        "center",
-                      gap:
-                        "10px",
-                      padding:
-                        "9px 12px",
-                      borderRadius:
-                        "14px",
-                      background:
-                        "#FFFFFF",
-                      fontSize:
-                        "0.85rem"
+                      width: "10px",
+                      height: "10px",
+                      borderRadius: idx % 2 === 0 ? "50%" : "2px",
+                      background: col,
+                      animation: `confettiFloat ${2.4 + idx * 0.25}s ease-in infinite`,
+                      animationDelay: `${idx * 0.2}s`
                     }}
-                  >
-                    <span
-                      style={{
-                        fontWeight:
-                          700
-                      }}
-                    >
-                      Questão{" "}
-                      {
-                        item.questionId
-                      }
-                    </span>
+                  />
+                ))}
+              </div>
 
-                    <span
-                      style={{
-                        color:
-                          item.isCorrect
-                            ? "var(--sage-deep)"
-                            : "var(--rose-deep)",
-                        fontWeight:
-                          800
-                      }}
-                    >
-                      {item.isCorrect
-                        ? `✓ ${item.chosen}`
-                        : `✕ ${item.chosen} / ${item.correct}`}
-                    </span>
+              <div style={{ textAlign: "center", marginBottom: "26px" }}>
+                <span className="pill pill-butter" style={{ marginBottom: "12px" }}>
+                  ★ Resultado Final • Modelo de Bohr
+                </span>
+                <h2 style={{ margin: "4px 0 8px", fontSize: "clamp(1.75rem, 4vw, 2.3rem)" }}>
+                  Parabéns, {playerName}!
+                </h2>
+                <p style={{ margin: 0, color: "var(--text-muted)" }}>
+                  Você concluiu todas as 8 questões do Desafio Atômico.
+                </p>
+              </div>
 
-                    <span
-                      style={{
-                        color:
-                          "var(--text-muted)"
-                      }}
-                    >
-                      +
-                      {item.earned}
-                    </span>
+              <div
+                style={{
+                  background: "linear-gradient(135deg, var(--lavender) 0%, var(--butter) 100%)",
+                  borderRadius: "24px",
+                  padding: "22px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "16px",
+                  flexWrap: "wrap",
+                  marginBottom: "24px",
+                  border: "1px solid var(--border-soft)"
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                  <CharacterAvatar avatarId={selectedAvatar} colorHex={selectedColor.hex} size={68} />
+                  <div>
+                    <div className="pill" style={{ background: "#FFFFFF", marginBottom: "4px" }}>
+                      1º Lugar • Campeão da Rodada
+                    </div>
+                    <div className="font-display" style={{ fontSize: "1.4rem", fontWeight: 700 }}>
+                      {playerName}
+                    </div>
+                    <div style={{ fontSize: "0.88rem", color: "var(--text-muted)", fontWeight: 600 }}>
+                      Acertos: {correctCount} de {QUESTIONS.length} questões
+                    </div>
                   </div>
-                )
-              )}
-            </div>
-          </div>
+                </div>
 
-          <div
-            style={{
-              display:
-                "flex",
-              justifyContent:
-                "center",
-              gap:
-                "10px",
-              flexWrap:
-                "wrap"
-            }}
-          >
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={
-                handlePlayAgain
-              }
-            >
-              Jogar novamente
-            </button>
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ fontSize: "0.78rem", fontWeight: 800, color: "var(--text-muted)", textTransform: "uppercase" }}>
+                    Pontuação Total
+                  </div>
+                  <div className="font-display" style={{ fontSize: "2rem", fontWeight: 700, color: "var(--lavender-deep)" }}>
+                    {totalScore.toLocaleString("pt-BR")} pts
+                  </div>
+                </div>
+              </div>
 
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() =>
-                setScreen(
-                  "cover"
-                )
-              }
-            >
-              Voltar à capa
-            </button>
-          </div>
-        </section>
-      )}
+              {/* Resumo das 8 questões */}
+              <div style={{ marginBottom: "24px" }}>
+                <div style={{ fontWeight: 800, fontSize: "0.95rem", marginBottom: "12px" }}>
+                  Resumo das 8 perguntas
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  {history.map((item) => (
+                    <div
+                      key={item.questionId}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "12px",
+                        padding: "12px 16px",
+                        borderRadius: "16px",
+                        background: item.isCorrect ? "var(--sage)" : "var(--bg-offwhite)",
+                        border: "1px solid var(--border-soft)",
+                        fontSize: "0.9rem",
+                        fontWeight: 600
+                      }}
+                    >
+                      <span>
+                        <strong>Questão {item.questionId}</strong> • Sua resposta: <strong>{item.chosen}</strong> • Gabarito: <strong>{item.correct}</strong>
+                      </span>
+                      <span style={{ fontWeight: 800, color: item.isCorrect ? "var(--sage-deep)" : "var(--text-muted)" }}>
+                        {item.isCorrect ? `+${item.earned.toLocaleString("pt-BR")} pts` : "0 pt"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-      <footer
-        style={{
-          textAlign:
-            "center",
-          marginTop:
-            "22px",
-          color:
-            "var(--text-muted)",
-          fontSize:
-            "0.75rem",
-          fontWeight:
-            600
-        }}
-      >
-        Desafio Atômico • Modelo de Bohr
-      </footer>
-    </main>
-  );
-}
+              <div style={{ display: "flex", justifyContent: "center", gap: "12px", flexWrap: "wrap" }}>
+                <button type="button" className="btn btn-primary" onClick={handlePlayAgain}>
+                  Jogar novamente
+                </button>
+                <button type="button" className="btn btn-secondary" onClick={() => setScreen("cover")}>
+                  Voltar à capa
+                </button>
+              </div>
+            </section>
+          )}
+        </main>
+      );
+    }
 
-ReactDOM.createRoot(
-  document.getElementById("root")
-).render(<App />);
-</script>
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
 </body>
 </html>
