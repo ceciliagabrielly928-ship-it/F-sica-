@@ -923,8 +923,11 @@
         if (avatarFilter === "bbt") {
           return AVATARS.filter((a) => ["sheldon", "leonard", "penny", "howard", "raj", "bernadette", "amy"].includes(a.id));
         }
-        if (avatarFilter === "science") {
-          return AVATARS.filter((a) => ["pedro", "ulisses", "elton", "marielle", "newton", "einstein", "curie"].includes(a.id));
+        if (avatarFilter === "teachers") {
+          return AVATARS.filter((a) => ["pedro", "ulisses", "elton", "marielle"].includes(a.id));
+        }
+        if (avatarFilter === "scientists") {
+          return AVATARS.filter((a) => ["newton", "einstein", "curie"].includes(a.id));
         }
         return AVATARS;
       }, [avatarFilter]);
@@ -1125,7 +1128,7 @@
                   Prepare seu perfil atômico
                 </h2>
                 <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "0.95rem" }}>
-                  Escolha seu nome ou apelido, uma cor delicada e seu personagem favorito entre 27 avatares.
+                  Escolha seu nome ou apelido, uma cor delicada e seu personagem favorito.
                 </p>
               </div>
 
@@ -1203,7 +1206,7 @@
                   </div>
                 </div>
 
-                {/* Seletor de 27 Avatares */}
+                {/* Seletor de avatares */}
                 <div style={{ marginBottom: "24px" }}>
                   <div
                     style={{
@@ -1216,14 +1219,14 @@
                     }}
                   >
                     <span style={{ fontWeight: 700, fontSize: "0.95rem" }}>
-                      Escolha seu avatar (27 personagens)
+                      Escolha seu avatar
                     </span>
                     <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
                       {[
-                        { key: "all", label: "Todos (27)" },
-                        { key: "bbt", label: "Big Bang Theory" },
-                        { key: "science", label: "Cientistas" },
-                        { key: "atomic", label: "Átomos & Lab" }
+                        { key: "all", label: "Todos" },
+                        { key: "bbt", label: "The Big Bang Theory" },
+                        { key: "teachers", label: "Professores CEFET" },
+                        { key: "scientists", label: "Cientistas" }
                       ].map((tab) => (
                         <button
                           key={tab.key}
